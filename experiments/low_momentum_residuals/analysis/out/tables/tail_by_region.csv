@@ -1,0 +1,79 @@
+model,region,share_of_all_tracks,share_of_tail_tracks,enrichment,median_in_region_um,median_outside_um,p95_in_region_um,p95_outside_um
+HLT1 parametrised step,p < 3 GeV,0.1176,0.4116,3.50,1.2e+03,40.6,1.86e+04,1.31e+03
+HLT1 parametrised step,|y| at 5 m > 600 mm,0.0907,0.2303,2.54,422,48.6,7.29e+03,2.15e+03
+HLT1 parametrised step,p < 3 GeV and |y| at 5 m > 600 mm,0.0204,0.0788,3.86,985,59.5,1.67e+04,2.43e+03
+HLT1 parametrised step,y at 5 m > 600 mm,0.0422,0.1634,3.88,632,55.6,1.34e+04,2.22e+03
+HLT1 parametrised step,|ty0| > 0.2,0.0161,0.1560,9.67,2.19e+03,60.6,6.7e+04,2.21e+03
+HLT1 parametrised step,|tx0| > 0.25,0.0014,0.0074,5.26,663,63.6,3.47e+04,2.58e+03
+"LHCb adaptive Nystrom, tolerance 5 um",p < 3 GeV,0.1176,0.2675,2.27,4.45,3.07,27.7,14.3
+"LHCb adaptive Nystrom, tolerance 5 um",|y| at 5 m > 600 mm,0.0907,0.2868,3.16,6.05,3.04,25.2,13.6
+"LHCb adaptive Nystrom, tolerance 5 um",p < 3 GeV and |y| at 5 m > 600 mm,0.0204,0.0773,3.79,6.64,3.16,26.5,15
+"LHCb adaptive Nystrom, tolerance 5 um",y at 5 m > 600 mm,0.0422,0.2021,4.79,7.93,3.1,29.2,14.2
+"LHCb adaptive Nystrom, tolerance 5 um",|ty0| > 0.2,0.0161,0.0802,4.97,9.69,3.15,32.5,14.9
+"LHCb adaptive Nystrom, tolerance 5 um",|tx0| > 0.25,0.0014,0.0000,0.00,1.66,3.21,9.29,15.5
+"Network 1: chained correction, 256 steps x 2 stages",p < 3 GeV,0.1176,0.3938,3.35,0.667,0.223,4.75,1.35
+"Network 1: chained correction, 256 steps x 2 stages",|y| at 5 m > 600 mm,0.0907,0.7385,8.14,1.41,0.225,175,1.05
+"Network 1: chained correction, 256 steps x 2 stages",p < 3 GeV and |y| at 5 m > 600 mm,0.0204,0.2437,11.96,2.3,0.244,112,1.53
+"Network 1: chained correction, 256 steps x 2 stages",y at 5 m > 600 mm,0.0422,0.4339,10.29,2,0.239,622,1.37
+"Network 1: chained correction, 256 steps x 2 stages",|ty0| > 0.2,0.0161,0.2719,16.85,14.1,0.245,1.27e+03,1.53
+"Network 1: chained correction, 256 steps x 2 stages",|tx0| > 0.25,0.0014,0.0104,7.36,1.12,0.25,3.55,1.87
+"Network 1: chained correction, 64 steps x 2 stages",p < 3 GeV,0.1176,0.3462,2.94,2.99,0.615,21.8,6.22
+"Network 1: chained correction, 64 steps x 2 stages",|y| at 5 m > 600 mm,0.0907,0.7162,7.89,6.43,0.633,403,4.37
+"Network 1: chained correction, 64 steps x 2 stages",p < 3 GeV and |y| at 5 m > 600 mm,0.0204,0.2051,10.06,8.97,0.702,310,7.15
+"Network 1: chained correction, 64 steps x 2 stages",y at 5 m > 600 mm,0.0422,0.4368,10.36,9.8,0.681,2.69e+03,5.84
+"Network 1: chained correction, 64 steps x 2 stages",|ty0| > 0.2,0.0161,0.2704,16.76,47,0.707,8.4e+03,6.92
+"Network 1: chained correction, 64 steps x 2 stages",|tx0| > 0.25,0.0014,0.0119,8.41,6.96,0.725,23.5,8.73
+"Network 2: straight line + one call, 2x128",p < 3 GeV,0.1176,0.2972,2.53,21.7,2.5,550,112
+"Network 2: straight line + one call, 2x128",|y| at 5 m > 600 mm,0.0907,0.8425,9.29,130,2.62,6.76e+03,48.8
+"Network 2: straight line + one call, 2x128",p < 3 GeV and |y| at 5 m > 600 mm,0.0204,0.2229,10.94,176,3.08,5.82e+03,116
+"Network 2: straight line + one call, 2x128",y at 5 m > 600 mm,0.0422,0.6389,15.15,495,2.92,1.3e+04,74.9
+"Network 2: straight line + one call, 2x128",|ty0| > 0.2,0.0161,0.2630,16.30,830,3.11,2.23e+04,112
+"Network 2: straight line + one call, 2x128",|tx0| > 0.25,0.0014,0.0119,8.41,139,3.22,971,153
+"Network 2: straight line + one call, 2x64",p < 3 GeV,0.1176,0.3269,2.78,42.5,3.44,747,190
+"Network 2: straight line + one call, 2x64",|y| at 5 m > 600 mm,0.0907,0.8143,8.97,223,3.62,7.43e+03,84
+"Network 2: straight line + one call, 2x64",p < 3 GeV and |y| at 5 m > 600 mm,0.0204,0.2392,11.74,358,4.19,6.48e+03,200
+"Network 2: straight line + one call, 2x64",y at 5 m > 600 mm,0.0422,0.5542,13.14,553,4.01,1.44e+04,137
+"Network 2: straight line + one call, 2x64",|ty0| > 0.2,0.0161,0.2615,16.21,1.14e+03,4.23,2.54e+04,199
+"Network 2: straight line + one call, 2x64",|tx0| > 0.25,0.0014,0.0223,15.77,585,4.4,1.29e+03,261
+"Network 3: 12 Nystrom steps + one call, 2x64",p < 3 GeV,0.1176,0.3507,2.98,9.02,1.39,96.4,18.1
+"Network 3: 12 Nystrom steps + one call, 2x64",|y| at 5 m > 600 mm,0.0907,0.8603,9.48,25.5,1.45,3.17e+03,12.2
+"Network 3: 12 Nystrom steps + one call, 2x64",p < 3 GeV and |y| at 5 m > 600 mm,0.0204,0.2541,12.47,39.5,1.67,2.12e+03,21.3
+"Network 3: 12 Nystrom steps + one call, 2x64",y at 5 m > 600 mm,0.0422,0.5899,13.99,86.8,1.59,6.86e+03,16.7
+"Network 3: 12 Nystrom steps + one call, 2x64",|ty0| > 0.2,0.0161,0.3016,18.69,498,1.68,1.73e+04,21.1
+"Network 3: 12 Nystrom steps + one call, 2x64",|tx0| > 0.25,0.0014,0.0015,1.05,8.32,1.72,28.2,27.6
+"Network 3: 4 Nystrom steps + one call, 2x64",p < 3 GeV,0.1176,0.3076,2.61,25.7,3.99,366,79.9
+"Network 3: 4 Nystrom steps + one call, 2x64",|y| at 5 m > 600 mm,0.0907,0.7489,8.25,71.8,4.17,1.08e+04,44.2
+"Network 3: 4 Nystrom steps + one call, 2x64",p < 3 GeV and |y| at 5 m > 600 mm,0.0204,0.1857,9.12,93.2,4.78,1.1e+04,87.9
+"Network 3: 4 Nystrom steps + one call, 2x64",y at 5 m > 600 mm,0.0422,0.5780,13.71,292,4.58,2.05e+04,57.2
+"Network 3: 4 Nystrom steps + one call, 2x64",|ty0| > 0.2,0.0161,0.2779,17.22,1.06e+03,4.8,3.55e+04,80.2
+"Network 3: 4 Nystrom steps + one call, 2x64",|tx0| > 0.25,0.0014,0.0030,2.10,45.6,4.95,146,111
+"Network 3: 8 Nystrom steps + one call, 2x64",p < 3 GeV,0.1176,0.2942,2.50,14.6,2.12,239,38.4
+"Network 3: 8 Nystrom steps + one call, 2x64",|y| at 5 m > 600 mm,0.0907,0.8871,9.78,53.6,2.2,1.01e+04,20.4
+"Network 3: 8 Nystrom steps + one call, 2x64",p < 3 GeV and |y| at 5 m > 600 mm,0.0204,0.2199,10.79,75,2.49,1.1e+04,41.2
+"Network 3: 8 Nystrom steps + one call, 2x64",y at 5 m > 600 mm,0.0422,0.6805,16.14,318,2.39,2.05e+04,26.3
+"Network 3: 8 Nystrom steps + one call, 2x64",|ty0| > 0.2,0.0161,0.3031,18.78,773,2.52,4.03e+04,37.8
+"Network 3: 8 Nystrom steps + one call, 2x64",|tx0| > 0.25,0.0014,0.0015,1.05,14.7,2.59,56.9,57.6
+"Network 4: label-free path network, alone",p < 3 GeV,0.1176,0.3893,3.31,1.43e+03,456,5.53e+03,2.43e+03
+"Network 4: label-free path network, alone",|y| at 5 m > 600 mm,0.0907,0.6018,6.63,2.14e+03,465,1.41e+04,2.16e+03
+"Network 4: label-free path network, alone",p < 3 GeV and |y| at 5 m > 600 mm,0.0204,0.1813,8.90,2.88e+03,509,1.48e+04,2.78e+03
+"Network 4: label-free path network, alone",y at 5 m > 600 mm,0.0422,0.3581,8.49,2.64e+03,496,2.19e+04,2.54e+03
+"Network 4: label-free path network, alone",|ty0| > 0.2,0.0161,0.2541,15.75,6.62e+03,511,3.42e+04,2.72e+03
+"Network 4: label-free path network, alone",|tx0| > 0.25,0.0014,0.0178,12.62,3.62e+03,522,8.25e+03,3.06e+03
+"Fixed Nystrom, 12 steps",p < 3 GeV,0.1176,0.3640,3.09,33.3,7.16,236,49.7
+"Fixed Nystrom, 12 steps",|y| at 5 m > 600 mm,0.0907,0.8603,9.48,64.7,7.43,5.69e+03,42.7
+"Fixed Nystrom, 12 steps",p < 3 GeV and |y| at 5 m > 600 mm,0.0204,0.2303,11.30,84.6,8.23,4.83e+03,62
+"Fixed Nystrom, 12 steps",y at 5 m > 600 mm,0.0422,0.6582,15.61,273,7.97,9.4e+03,49.1
+"Fixed Nystrom, 12 steps",|ty0| > 0.2,0.0161,0.2689,16.67,523,8.29,2.02e+04,61.1
+"Fixed Nystrom, 12 steps",|tx0| > 0.25,0.0014,0.0000,0.00,9.5,8.51,35.6,72.7
+"Fixed Nystrom, 19 steps",p < 3 GeV,0.1176,0.2675,2.27,7,1.44,107,18.5
+"Fixed Nystrom, 19 steps",|y| at 5 m > 600 mm,0.0907,0.9465,10.43,32.2,1.47,2.13e+03,8.74
+"Fixed Nystrom, 19 steps",p < 3 GeV and |y| at 5 m > 600 mm,0.0204,0.2392,11.74,41.9,1.64,1.86e+03,17.7
+"Fixed Nystrom, 19 steps",y at 5 m > 600 mm,0.0422,0.7117,16.88,143,1.58,3.81e+03,11.7
+"Fixed Nystrom, 19 steps",|ty0| > 0.2,0.0161,0.2779,17.22,259,1.65,7.68e+03,17.4
+"Fixed Nystrom, 19 steps",|tx0| > 0.25,0.0014,0.0000,0.00,4.04,1.69,9.95,27.9
+Straight line + degree-9 polynomial,p < 3 GeV,0.1176,0.3388,2.88,32.8,3.42,1.22e+03,266
+Straight line + degree-9 polynomial,|y| at 5 m > 600 mm,0.0907,0.9212,10.15,396,3.57,8.79e+03,80.4
+Straight line + degree-9 polynomial,p < 3 GeV and |y| at 5 m > 600 mm,0.0204,0.3031,14.88,681,4.14,8.82e+03,260
+Straight line + degree-9 polynomial,y at 5 m > 600 mm,0.0422,0.5290,12.55,669,3.98,1.55e+04,182
+Straight line + degree-9 polynomial,|ty0| > 0.2,0.0161,0.2571,15.93,1.31e+03,4.19,3.44e+04,275
+Straight line + degree-9 polynomial,|tx0| > 0.25,0.0014,0.0074,5.26,263,4.34,1.26e+03,383

@@ -1,0 +1,14 @@
+model,HLT1 parametrised step,"LHCb adaptive Nystrom, tolerance 5 um","Network 1: chained correction, 256 steps x 2 stages","Network 1: chained correction, 64 steps x 2 stages","Network 2: straight line + one call, 2x128","Network 2: straight line + one call, 2x64","Network 3: 12 Nystrom steps + one call, 2x64","Network 3: 4 Nystrom steps + one call, 2x64","Network 3: 8 Nystrom steps + one call, 2x64","Network 4: label-free path network, alone","Fixed Nystrom, 12 steps","Fixed Nystrom, 19 steps",Straight line + degree-9 polynomial
+HLT1 parametrised step,1.000,0.071,0.190,0.224,0.147,0.169,0.141,0.132,0.117,0.193,0.117,0.100,0.135
+"LHCb adaptive Nystrom, tolerance 5 um",0.071,1.000,0.114,0.117,0.127,0.128,0.125,0.126,0.125,0.093,0.139,0.151,0.131
+"Network 1: chained correction, 256 steps x 2 stages",0.190,0.114,1.000,0.512,0.432,0.496,0.460,0.430,0.426,0.393,0.390,0.406,0.487
+"Network 1: chained correction, 64 steps x 2 stages",0.224,0.117,0.512,1.000,0.432,0.476,0.446,0.401,0.404,0.369,0.376,0.392,0.444
+"Network 2: straight line + one call, 2x128",0.147,0.127,0.432,0.432,1.000,0.620,0.535,0.506,0.600,0.364,0.551,0.574,0.567
+"Network 2: straight line + one call, 2x64",0.169,0.128,0.496,0.476,0.620,1.000,0.549,0.496,0.544,0.395,0.494,0.506,0.608
+"Network 3: 12 Nystrom steps + one call, 2x64",0.141,0.125,0.460,0.446,0.535,0.549,1.000,0.545,0.595,0.351,0.549,0.574,0.501
+"Network 3: 4 Nystrom steps + one call, 2x64",0.132,0.126,0.430,0.401,0.506,0.496,0.545,1.000,0.589,0.322,0.477,0.524,0.454
+"Network 3: 8 Nystrom steps + one call, 2x64",0.117,0.125,0.426,0.404,0.600,0.544,0.595,0.589,1.000,0.324,0.606,0.674,0.499
+"Network 4: label-free path network, alone",0.193,0.093,0.393,0.369,0.364,0.395,0.351,0.322,0.324,1.000,0.308,0.302,0.362
+"Fixed Nystrom, 12 steps",0.117,0.139,0.390,0.376,0.551,0.494,0.549,0.477,0.606,0.308,1.000,0.645,0.477
+"Fixed Nystrom, 19 steps",0.100,0.151,0.406,0.392,0.574,0.506,0.574,0.524,0.674,0.302,0.645,1.000,0.497
+Straight line + degree-9 polynomial,0.135,0.131,0.487,0.444,0.567,0.608,0.501,0.454,0.499,0.362,0.477,0.497,1.000

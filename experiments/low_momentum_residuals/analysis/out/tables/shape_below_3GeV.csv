@@ -1,0 +1,14 @@
+model,median_below3,median_above8,median_ratio,p95_over_median_below3,p95_over_median_above8,below3_share_of_tail,below3_share_of_tracks
+HLT1 parametrised step,1.2e+03,9.85,121.54,15.53,7.06,0.412,0.118
+"LHCb adaptive Nystrom, tolerance 5 um",4.45,2.23,1.99,6.23,4.05,0.267,0.118
+"Network 1: chained correction, 256 steps x 2 stages",0.667,0.142,4.70,7.13,4.22,0.394,0.118
+"Network 1: chained correction, 64 steps x 2 stages",2.99,0.373,8.01,7.29,5.09,0.346,0.118
+"Network 2: straight line + one call, 2x128",21.7,0.876,24.79,25.34,12.04,0.297,0.118
+"Network 2: straight line + one call, 2x64",42.5,1.54,27.58,17.58,10.35,0.327,0.118
+"Network 3: 12 Nystrom steps + one call, 2x64",9.02,0.604,14.93,10.69,5.03,0.351,0.118
+"Network 3: 4 Nystrom steps + one call, 2x64",25.7,1.84,13.96,14.27,5.52,0.308,0.118
+"Network 3: 8 Nystrom steps + one call, 2x64",14.6,0.977,14.90,16.42,5.35,0.294,0.118
+"Network 4: label-free path network, alone",1.43e+03,293,4.88,3.87,5.32,0.389,0.118
+"Fixed Nystrom, 12 steps",33.3,3.35,9.93,7.10,4.05,0.364,0.118
+"Fixed Nystrom, 19 steps",7,0.764,9.17,15.22,3.04,0.267,0.118
+Straight line + degree-9 polynomial,32.8,1.46,22.43,37.27,11.09,0.339,0.118
