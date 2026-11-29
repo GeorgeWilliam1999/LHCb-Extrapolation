@@ -1,0 +1,8 @@
+group,tracks,share_end_outside_scifi,share_true_fibre_outside_scifi,share_path_leaves_map,share_path_leaves_magnet_aperture,share_inside_everything,share_in_region_a,share_p_below_3gev,median_p_gev,median_end_abs_x_mm,median_end_abs_y_mm,median_max_abs_y_mm,median_max_abs_x_mm,median_end_abs_ty,max_end_abs_y_mm,max_end_abs_x_mm,median_margin_to_scifi_edge_mm,min_margin_to_scifi_edge_mm,share_margin_below_200mm
+all,13447,0,0,0,nan,1,0.09125,0.1176,6.83,463.4,266.4,266.4,500.6,0.03388,2021,2660,2104,403.6,0
+region A,1227,0,0,0,nan,1,1,0.2249,3.971,785.3,1200,1200,810.6,0.1446,2021,2660,1204,403.6,0
+tail N1 64x2,673,0,0,0,nan,1,0.7266,0.3462,3.401,940.3,1274,1274,962.3,0.1544,2021,2660,1060,403.6,0
+tail N3 K12,673,0,0,0,nan,1,0.8648,0.3507,3.394,998.7,1299,1299,1000,0.1571,2021,2660,1042,403.6,0
+tail Ny19,673,0,0,0,nan,1,0.948,0.2675,3.586,879.5,1260,1260,887.5,0.1517,2021,2660,1130,403.6,0
+tail Poly9,673,0,0,0,nan,1,0.9257,0.3388,3.371,940.3,1299,1299,955.5,0.1541,2021,2660,1081,403.6,0
+tail LHCb5,673,0,0,0,nan,1,0.2868,0.2675,3.637,747.5,504.7,504.7,770.2,0.0637,2003,2660,1866,421.7,0
