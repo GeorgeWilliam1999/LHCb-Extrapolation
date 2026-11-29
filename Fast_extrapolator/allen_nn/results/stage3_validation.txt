@@ -1,0 +1,11 @@
+validation tracks: 13684, of which abs(y) at 5 m > 700 mm: 859. No ARKN fallback (fell back = outside the box).
+| method | median | 95 % | 99 % | 99.9 % | largest | > 1 mm | corner median | corner 99 % | corner largest | reads | ARKN calls |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| ARKN | 10.05 | 39.6 | 78 | 172 | 331 | 0 | 31.2 | 181 | 331 | 54.9 | 0 |
+| main network K=12 2x64, no fallback | 1.42 | 31.9 | 636 | 7134 | 27275 | 100 | 61.0 | 9124 | 27275 | 25.0 | 1 |
+| main network + 48 plain steps above 700 mm (rule) | 1.42 | 31.7 | 143 | 503 | 846 | 0 | 47.1 | 590 | 846 | 29.5 | 0 |
+| plain Nystrom 48 everywhere | 0.70 | 27.5 | 143 | 503 | 846 | 0 | 47.0 | 591 | 846 | 97.0 | 0 |
+| main network + corner network 2x64 above 700 mm | 1.42 | 29.5 | 250 | 2304 | 15761 | 41 | 49.2 | 3567 | 15761 | 25.0 | 1 |
+| tail-weighted network 2x64 everywhere | 3.90 | 47.5 | 866 | 8171 | 28437 | 125 | 82.6 | 11533 | 28437 | 25.0 | 1 |
+| main network + corner network 2x32 above 700 mm | 1.42 | 32.9 | 343 | 3745 | 25768 | 60 | 63.5 | 5081 | 25768 | 25.0 | 1 |
+| tail-weighted network 2x32 everywhere | 5.06 | 45.1 | 1003 | 10234 | 28795 | 138 | 78.4 | 13173 | 28795 | 25.0 | 1 |
