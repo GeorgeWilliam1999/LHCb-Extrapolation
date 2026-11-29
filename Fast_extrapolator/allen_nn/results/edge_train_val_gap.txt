@@ -1,0 +1,6 @@
+Train / validation gap of the stage-3 networks (no fallback), radial error (um), |y at 5 m| > 700 mm:
+| network | real training corner tracks: median / 99 % | made training tracks: median / 99 % | validation corner: median / 99 % |
+|---|---|---|---|
+| stage3_corner_12_2x64 | 49 / 2836 | 49 / 3021 | 49 / 3567 |
+| stage3_corner_12_2x32 | 63 / 4366 | 62 / 4549 | 64 / 5081 |
+| linear_nystrom_12_2x64 | 49 / 10098 | 61 / 9711 | 61 / 9124 |

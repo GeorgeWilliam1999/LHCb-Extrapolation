@@ -1,0 +1,7 @@
+1,000 real corner training tracks (|y at 5 m| > 700 mm), 6,000 L-BFGS iterations; validation: 859 corner validation tracks.
+| target | net | rms of the radial target (um) | training rms error (um) | relative (error rms / target rms) | training median (um) | validation median (um) | validation 99 % (um) | time |
+|---|---|---|---|---|---|---|---|---|
+| kinked (reference - 12 steps) | 2x64 | 2.64e+03 | 62 | 2.34 % | 39.7 | 175 | 11378 | 45 s |
+| kinked (reference - 12 steps) | 2x256 | 2.64e+03 | 47.1 | 1.78 % | 32.8 | 290 | 9404 | 178 s |
+| smooth (reference - straight line) | 2x64 | 9.04e+05 | 3e+03 | 0.33 % | 1435.4 | 1753 | 23416 | 44 s |
+| smooth (reference - straight line) | 2x256 | 9.04e+05 | 2.68e+03 | 0.30 % | 1144.9 | 1647 | 23347 | 178 s |

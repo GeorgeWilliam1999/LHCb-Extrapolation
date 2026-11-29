@@ -1,0 +1,17 @@
+Validation tracks 13684; tool (main network, no fallback) above 200 um: 238
+  heading up (y at 5 m > 0): 213; heading down: 25
+  |y5|    0- 600 up  : n  6258, > 200 um    0 (  0.0 %), median     1.1 um, 99 %       26 um
+  |y5|    0- 600 down: n  6149, > 200 um    0 (  0.0 %), median     1.2 um, 99 %       28 um
+  |y5|  600- 800 up  : n   380, > 200 um   11 (  2.9 %), median    14.1 um, 99 %      308 um
+  |y5|  600- 800 down: n   342, > 200 um    1 (  0.3 %), median    12.6 um, 99 %      114 um
+  |y5|  800-1000 up  : n   174, > 200 um  103 ( 59.2 %), median   252.5 um, 99 %     3167 um
+  |y5|  800-1000 down: n   181, > 200 um    4 (  2.2 %), median    28.7 um, 99 %      236 um
+  |y5| 1000-1200 up  : n    91, > 200 um   90 ( 98.9 %), median  1968.8 um, 99 %    26225 um
+  |y5| 1000-1200 down: n    80, > 200 um    6 (  7.5 %), median    47.0 um, 99 %      397 um
+  |y5| 1200-2000 up  : n     9, > 200 um    9 (100.0 %), median  6005.9 um, 99 %    14790 um
+  |y5| 1200-2000 down: n    20, > 200 um   14 ( 70.0 %), median   382.4 um, 99 %      930 um
+  momentum of the edge tracks: median 3.5 GeV, 90 % below 6.8 GeV
+  |B| at z = 4200, x = 0: y = -1200: 2.09 T, y = 0: 0.98 T, y = +1200: 2.75 T
+  |B| at z = 4400, x = 0: y = -1200: 1.53 T, y = 0: 1.02 T, y = +1200: 1.96 T
+  scan of a core track (track 0): target range 1 um over 60 mm; slope range 1.6 um/mm; roughness (std of the change of the slope a 0.1 mm step) 0.228; main net error rms 0.8 um, corner net 19.0 um
+  scan of the worst edge track (track 11207): target range 10288 um over 60 mm; slope range 847.7 um/mm; roughness (std of the change of the slope a 0.1 mm step) 10.6; main net error rms 10195.7 um, corner net 3860.9 um

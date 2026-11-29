@@ -1,0 +1,51 @@
+Validation tracks: 13684. Worst 1 % of the tool (no fallback): 137 tracks, error >= 636 um.
+| cluster | tracks | worst 1 % | tool med / 99 % | 12 steps med / 99 % | 48 steps med / 99 % | corner net med / 99 % | ARKN med / 99 % | p of worst (min/med/max) |
+|---|---|---|---|---|---|---|---|---|
+| upper corner (y at 5 m > 700 mm) | 429 (3.1 %) | 134 (98 %) | 194.5 / 14574 | 377.0 / 16123 | 45.8 / 670 | 104.1 / 5543 | 39.0 / 208 | 2.2 / 3.4 / 18.8 |
+| lower corner (y at 5 m < -700 mm) | 430 (3.1 %) | 3 (2 %) | 29.2 / 552 | 113.6 / 2291 | 48.8 / 374 | 26.9 / 536 | 25.0 / 141 | 2.8 / 3.2 / 4.2 |
+| low p < 3 GeV, |y at 5 m| <= 700 | 1402 (10.2 %) | 0 (0 %) | 6.7 / 56 | 51.0 / 143 | 4.1 / 34 | 6.7 / 56 | 14.9 / 66 | - |
+| other | 11423 (83.5 %) | 0 (0 %) | 1.0 / 20 | 11.9 / 69 | 0.5 / 17 | 1.0 / 20 | 8.8 / 44 | - |
+hot cell x0 ~ -300 mm, tx0 ~ -0.12: 626 tracks, 26 above 200 um, of which with |y at 5 m| > 700: 26; the rest: max error 57 um
+hot cell x0 ~ 0 mm, tx0 ~ +0.05: 947 tracks, 5 above 200 um, of which with |y at 5 m| > 700: 5; the rest: max error 57 um
+outside the training box: 1 validation tracks
+y at 5 m > 800: 274 tracks, 202 above 200 um; < -800: 281 tracks, 24 above 200 um
+charge in the worst 1 %: 80 positive, 57 negative
+worst-50 paths: largest |x| 2467 mm, largest |y| 2026 mm on the way (the map grid spans +-4000 mm)
+|B| at x = -330, z = 3900, |y| = 1000: up 1.66 T, down 1.54 T
+|B| at x = -330, z = 3900, |y| = 1200: up 1.83 T, down 1.98 T
+|B| at x = -330, z = 4200, |y| = 1000: up 1.64 T, down 1.49 T
+|B| at x = -330, z = 4200, |y| = 1200: up 1.79 T, down 1.93 T
+|B| at x = -330, z = 4500, |y| = 1000: up 1.33 T, down 1.31 T
+|B| at x = -330, z = 4500, |y| = 1200: up 1.50 T, down 1.37 T
+training tracks with y at 5 m > 600: 4828 (4.43 %); validation failing (> 200 um) there: 213 of 654
+training tracks with y at 5 m > 800: 2091 (1.92 %); validation failing (> 200 um) there: 202 of 274
+training tracks with y at 5 m > 1000: 757 (0.70 %); validation failing (> 200 um) there: 99 of 100
+worst track 11207 (rank 1): p 3.4 GeV, start [-354.124, 627.059, -0.136, 0.235, 0.087], tool 27275 um, 12 steps 27121 um, 48 steps 345 um, ARKN 159 um; local error by step (um) [1.0, 27.0, 101.0, 338.0, 854.0, 493.0, 879.0, 358.0, 392.0, 399.0, 3.0, 38.0]; largest By on the path 1.55 T at z 4200 mm
+worst track 10038 (rank 2): p 3.4 GeV, start [-316.278, 632.205, -0.124, 0.239, 0.088], tool 26109 um, 12 steps 25894 um, 48 steps 652 um, ARKN 170 um; local error by step (um) [1.0, 34.0, 68.0, 399.0, 979.0, 565.0, 669.0, 264.0, 255.0, 112.0, 4.0, 48.0]; largest By on the path 1.54 T at z 4169 mm
+
+Scans (801 points; a kink = a jump of the slope by more than 2 % of its range between two points):
+| scan | track | p (GeV) | target range (um) | slope range of reference end (um/unit) | kinks: reference | largest jump: reference | kinks: 12 steps | largest jump: 12 steps | main net rms vs reference (um) | corner net rms (um) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| y0 | core (3) | 4.7 | 9 | 5.98 | 0 | 0.0349 | 246 | 1.89 | 1.3 | 776.5 |
+| y0 | edge (11207) | 3.4 | 10288 | 269 | 0 | 1.35 | 24 | 143 | 10197.0 | 3861.7 |
+| ty0 | core (3) | 4.7 | 5 | 2.28e+04 | 0 | 35.1 | 129 | 1.25e+03 | 0.6 | 765.1 |
+| ty0 | edge (11207) | 3.4 | 8821 | 9.62e+05 | 0 | 4.55e+03 | 17 | 2.78e+05 | 10722.5 | 3812.8 |
+
+The target in the network's units, u = (reference end - 12 steps) / (sigma_out * (q/p) / sigma_qp), sigma_out = [0.00940247, 0.001277237, 6.946e-06, 1.287e-06]:
+| tracks | x: median / 99 % / largest | y | tx | ty |
+|---|---|---|---|---|
+| core (|y at 5 m| <= 700) | 2.2 / 6.44 / 13.7 | 0.62 / 6.28 / 23.5 | 2.4 / 5.58 / 15 | 0.63 / 9.51 / 31 |
+| corner (|y at 5 m| > 700) | 11 / 683 / 1.26e+03 | 18 / 7.07e+03 / 1.2e+04 | 6.6 / 367 / 573 | 10 / 2.15e+03 / 4.26e+03 |
+
+Pseudo-Huber gradient on the 108,915 training tracks (main network at its best round): delta = median |error| = [0.002, 0.002, 2.1e-06, 1e-06]
+  corner tracks (|y at 5 m| > 700): 6.0 % of the tracks, 11.7 % of the loss gradient; the cap of the gradient a track is 1/delta
+  with the tail weight (1 -> 20 from 500 to 900 mm): corner share 58.4 %; tracks with |y at 5 m| > 500 take 77.7 %
+  share of corner residuals beyond 10 delta (in the flat part of the loss): x 59.4 %, ty 46.0 %
+
+Made corner tracks (jitter 0.05 x spread): nearest real track, in units of the spread of each start component:
+  real -> nearest other real (3,000 sampled): median 0.132, 90 % 0.243; made -> nearest real: median 0.091, 90 % 0.132
+  spread of y0 in the corner set: 434 mm, so the jitter in y0 is 21.7 mm; the kinks of the 12-step end in y0 are ~10 mm apart (scan)
+learning curve corner_12_2x64: 45 rounds, ended plateau, best round 26; training loss first 5.46, best-round 6.27, last 6.14; validation corner 99 % at round 1 8182 um, best round 3567, last 3623
+learning curve corner_12_2x32: 56 rounds, ended plateau, best round 28; training loss first 6.99, best-round 6.92, last 6.52; validation corner 99 % at round 1 9273 um, best round 5081, last 4677
+learning curve tailw_12_2x64: 104 rounds, ended plateau, best round 96; training loss first 60.5, best-round 71.3, last 70.9; validation corner 99 % at round 1 13510 um, best round 11533, last 11473
+learning curve tailw_12_2x32: 72 rounds, ended plateau, best round 45; training loss first 66.1, best-round 76.9, last 75.6; validation corner 99 % at round 1 13595 um, best round 13173, last 12886

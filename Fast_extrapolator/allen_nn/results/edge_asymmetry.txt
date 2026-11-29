@@ -1,0 +1,6 @@
+Corner tracks with |y at 5 m| > 800 mm: 274 up, 281 down (validation)
+| side | tracks | tool > 200 um | 12 steps median (um) | largest |B| on path, median (T) | largest |dBy/dz|, median (T/m) | total variation of dBy/dz, median (T/m) | p median (GeV) | x at 5 m median (mm) |
+|---|---|---|---|---|---|---|---|---|
+| up (y > 0) | 274 | 202 | 1215 | 1.30 | 1.24 | 8.9 | 3.8 | 16 |
+| down (y < 0) | 281 | 24 | 145 | 1.27 | 1.09 | 4.1 | 4.2 | 60 |
+correlation of log(total variation of dBy/dz) with log(12-step error), all 555: 0.81
