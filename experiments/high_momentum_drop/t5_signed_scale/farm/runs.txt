@@ -1,0 +1,2 @@
+straight_line_signed_per_track_scale__self_scaled_broyden__seed_1.yaml 4 16384
+straight_line_signed_per_track_scale__self_scaled_broyden__seed_2.yaml 4 16384

@@ -1,6 +1,6 @@
 # Why does the endpoint error rise at high momentum
 
-**Last updated:** 2026-11-29 · **State:** evaluation done (T0 to T4); no training, no farm jobs
+**Last updated:** 2026-12-01 · **State:** evaluation done (T0 to T4); T5 (signed q/p in the scale, 2 farm runs) prepared in `t5_signed_scale/`, not submitted
 
 ## The question
 
@@ -24,6 +24,10 @@ Run with `PYTHONNOUSERSITE=1 PYTHONPATH=/data/bfys/gscriven/worktrees/cubic_map_
 1. The rise is in x (and in the slope tx that drives it). It occurs only in the two per-track-scale networks, and in every seed. The global-scale, direct-states and physics-layer networks, the exact scheme and RK4 do not rise.
 2. The per-track scale uses |q/p| (`networks/output_forms.py:109`). The correction is proportional to the signed q/p, so in raw units the target is a sign step at q/p = 0 (about +-0.62 in x, +-0.79 in tx). Near q/p = 0 the network's relative stage error grows faster than the scale shrinks.
 3. Float32 changes the result by at most about 2% (T1). The reference agrees with RK6 at 0.01 mm to better than 1e-4 um (T4). The training share above 35 GeV is 5% (T3), the same for the global-scale network, which does not rise.
+
+## T5
+
+`t5_signed_scale/`: the per-track Broyden network 64x2 trained again with the sign of q/p in the scale (`scale_of_outputs: per_track_with_the_sign_of_q_over_p`), seeds 1 and 2, runs `577624942899` and `bd7684d62753`. Approved by George on 2026-12-01. See its README.
 
 ## Files not committed
 

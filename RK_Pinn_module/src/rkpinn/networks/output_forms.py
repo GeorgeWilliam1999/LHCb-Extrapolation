@@ -36,6 +36,14 @@ Two forms are built:
                           tx, ty: max(base, 1e-12)
                       I_y bounds the y-rate of the equation of motion term by
                       term, so it does not vanish by cancellation;
+          per_track_with_the_sign_of_q_over_p
+                      the per-track scale times the sign of q/p (+1 for
+                      q/p >= 0). The bending is proportional to the signed
+                      q/p, so with |q/p| the raw output the network must give
+                      is a step of sign at q/p = 0; with the sign in the scale
+                      it is the same for both charges. Added on 2026-12-01 for
+                      the high-momentum drop study (T5); runs made before keep
+                      `per_track`, and their keys are unchanged;
           median_of_per_track_scale_over_first_round_states
                       four fixed numbers: the median of the per-track scale
                       over the first round's states, measured once when the
@@ -69,6 +77,7 @@ from rkpinn.equation_of_motion.lhcb import KAPPA
 from rkpinn.registry import register
 
 PER_TRACK = "per_track"
+PER_TRACK_SIGNED = "per_track_with_the_sign_of_q_over_p"
 MEDIAN_OF_PER_TRACK_SCALE = "median_of_per_track_scale_over_first_round_states"
 
 # The constants of the frozen `ChainNetwork` (chain_network.py, lines 86 to 89).
@@ -88,11 +97,14 @@ def four_positive_numbers(values, what="the scale of the outputs"):
 
 
 def per_track_scale(states, start_planes_mm, step_length_mm, field,
-                    samples=SAMPLES_OF_THE_FIELD_INTEGRAL, y_floor_relative=Y_FLOOR_RELATIVE):
+                    samples=SAMPLES_OF_THE_FIELD_INTEGRAL, y_floor_relative=Y_FLOOR_RELATIVE,
+                    signed=False):
     """The scale of the correction of each track, shape (n, 4), from its input
     state (n, 5), the plane its step starts on (n,), the step length and the
     differentiable field map. The arithmetic of `ChainNetwork.field_integrals`
-    and `ChainNetwork.residual_scale`, in the same order."""
+    and `ChainNetwork.residual_scale`, in the same order. With `signed` every
+    component is multiplied by the sign of q/p (+1 for q/p >= 0); without it
+    the arithmetic is the frozen one, untouched."""
     with torch.no_grad():
         dz = torch.tensor(float(step_length_mm), dtype=torch.float64)
         u = (torch.arange(int(samples), dtype=torch.float64) + 0.5) / int(samples)
@@ -110,10 +122,14 @@ def per_track_scale(states, start_planes_mm, step_length_mm, field,
         base_x = KAPPA * qop * I_B
         base_y = torch.maximum(KAPPA * qop * I_y, float(y_floor_relative) * base_x)
         half = dz.abs() / 2.0
-        return torch.stack([(base_x * half).clamp_min(POSITION_FLOOR_MM),
-                            (base_y * half).clamp_min(POSITION_FLOOR_MM),
-                            base_x.clamp_min(SLOPE_FLOOR),
-                            base_y.clamp_min(SLOPE_FLOOR)], dim=-1)
+        scale = torch.stack([(base_x * half).clamp_min(POSITION_FLOOR_MM),
+                             (base_y * half).clamp_min(POSITION_FLOOR_MM),
+                             base_x.clamp_min(SLOPE_FLOOR),
+                             base_y.clamp_min(SLOPE_FLOOR)], dim=-1)
+        if not signed:
+            return scale
+        sign = torch.where(states[:, 4] >= 0, 1.0, -1.0).to(scale.dtype)
+        return scale * sign[:, None]
 
 
 class OutputForm(torch.nn.Module):
@@ -198,7 +214,8 @@ class StraightLinePlusScaledCorrection(OutputForm):
     """state_j = straight line from the input to the plane of output j
                  + scale * raw output j.
 
-    scale_of_outputs  `per_track`, or four numbers. The median of the per-track
+    scale_of_outputs  `per_track`, `per_track_with_the_sign_of_q_over_p`, or
+                      four numbers. The median of the per-track
                       scale over the first round's states is resolved to four
                       numbers by `from_configuration`.
     """
@@ -207,8 +224,8 @@ class StraightLinePlusScaledCorrection(OutputForm):
 
     @classmethod
     def from_configuration(cls, scale_of_outputs, context):
-        if scale_of_outputs == PER_TRACK:
-            return cls(PER_TRACK)
+        if scale_of_outputs in (PER_TRACK, PER_TRACK_SIGNED):
+            return cls(scale_of_outputs)
         if scale_of_outputs == MEDIAN_OF_PER_TRACK_SCALE:
             scale = per_track_scale(
                 torch.as_tensor(context.first_round_states, dtype=torch.float64),
@@ -219,12 +236,15 @@ class StraightLinePlusScaledCorrection(OutputForm):
 
     def __init__(self, scale_of_outputs):
         super().__init__()
+        self.scale_is_signed = False
         if isinstance(scale_of_outputs, str):
-            if scale_of_outputs != PER_TRACK:
+            if scale_of_outputs not in (PER_TRACK, PER_TRACK_SIGNED):
                 raise ValueError(
-                    "the scale of the outputs of %s is %s, %s or four numbers, not %r"
-                    % (self.name, PER_TRACK, MEDIAN_OF_PER_TRACK_SCALE, scale_of_outputs))
+                    "the scale of the outputs of %s is %s, %s, %s or four numbers, not %r"
+                    % (self.name, PER_TRACK, PER_TRACK_SIGNED, MEDIAN_OF_PER_TRACK_SCALE,
+                       scale_of_outputs))
             self.scale_is_per_track = True
+            self.scale_is_signed = scale_of_outputs == PER_TRACK_SIGNED
         else:
             self.scale_is_per_track = False
             self.register_buffer("scale_of_outputs", four_positive_numbers(scale_of_outputs))
@@ -256,7 +276,7 @@ class StraightLinePlusScaledCorrection(OutputForm):
         if cached is not None and cached[0] is input_states and cached[1] is start_planes_mm:
             return cached[2]
         scale = per_track_scale(input_states, start_planes_mm, self.step_length_mm,
-                                self.field)[:, None, :]
+                                self.field, signed=self.scale_is_signed)[:, None, :]
         self._cache = (input_states, start_planes_mm, scale)
         return scale
 
@@ -268,4 +288,6 @@ class StraightLinePlusScaledCorrection(OutputForm):
         return self.straight_line(input_states)
 
     def scale_setting(self):
-        return PER_TRACK if self.scale_is_per_track else self.scale_of_outputs.tolist()
+        if self.scale_is_per_track:
+            return PER_TRACK_SIGNED if self.scale_is_signed else PER_TRACK
+        return self.scale_of_outputs.tolist()
