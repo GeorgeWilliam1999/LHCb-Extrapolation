@@ -7,3 +7,4 @@ The change log of the write-ups names the commit for every figure.
 - signed_deviation_2026-10-29: signed deviation (reference minus predicted) by charge and momentum, endpoint and single step, three networks at 64 steps (linear map, 1,452 test tracks).
 - low_momentum_residuals_2026-11-29: residual distributions below 3 GeV and over the phase space, 13 models (cubic map, 13,447 test tracks).
 - high_momentum_drop_2026-11-29: endpoint error by momentum band from the existing tables (the evidence before the tests).
+- step_count_scaling_2026-12-01: error against step count and against time for the chained network (cubic map, interim).
