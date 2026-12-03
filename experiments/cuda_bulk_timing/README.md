@@ -71,3 +71,29 @@ version. On the made-up check the double-inside version agrees with `fx` to
 0.24 µm max (the float rounding of the end state). The L40S does double at
 1/64 of the float rate, so these kernels are timed as LHCb would run them,
 not as a float port would.
+
+### Real-data re-check of the repair (3 Dec 2026, stbc-i2)
+
+The float GPU code with double inside, against `fx_av` in double, on the
+13,447 test tracks:
+
+| Method | Max diff (µm) | p99 diff (µm) | Median, fx_av (µm) | Median, fxg (µm) |
+|---|---|---|---|---|
+| LHCb Nyström 10 µm | 0.334 | 0.092 | 4.623 | 4.620 |
+| LHCb Nyström 1 µm | 0.156 | 0.093 | 0.781 | 0.783 |
+| LHCb Nyström 0.1 µm | 0.200 | 0.091 | 0.0449 | 0.0514 |
+| Cash-Karp 10 µm | 112 | 0.101 | 26.58 | 26.57 |
+| Cash-Karp 0.3 µm | 0.192 | 0.093 | 11.26 | 11.26 |
+
+- The few Cash-Karp tracks above 0.5 µm come from the float start state. From
+  the same start state rounded to float, `fx_av` and fxg agree within 0.13 µm.
+- LHCb Nyström at 0.1 µm has a 15 % higher median. The cause is the float
+  state in and out: one float step of x at 0.5-1 m is 0.03-0.06 µm. This is a
+  stated floor of float states, inside the gate's 0.1 µm slack.
+
+### GPU build (3 Dec 2026)
+
+nvcc 13.3 (V13.3.33), sm_89. 49 kernels, none with spills. The binary needs
+no libcudart.so and no libstdc++.so (GLIBC 2.35 at most; the GPU nodes have
+2.41). Registers: classical 42-79, LHCb copies in double 96-128, networks in
+the rolled form 45-58, unrolled 64-unit networks 168.
