@@ -1,0 +1,15 @@
+# One L40S job: condor_submit gpu_job.sub  (edit the paths first)
+# Nikhef: the L40S cards are on wn-pijl-002..007 (Debian 13). fxg is linked
+# statically against the CUDA runtime and libstdc++, so no container is used.
+universe       = vanilla
+executable     = gpu_job.sh
+arguments      = $(list) $(outdir)
+environment    = "FXG_BIN=$(bin) FXG_EXPORTS=$(exports) FXG_STATES=$(states)"
+request_gpus   = 1
+requirements   = regexp("L40S", TARGET.GPUs_DeviceName)
+request_cpus   = 2
+request_memory = 8 GB
+output         = $(outdir).out
+error          = $(outdir).err
+log            = $(outdir).log
+queue

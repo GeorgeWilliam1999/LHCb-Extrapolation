@@ -1,0 +1,19 @@
+label=rk4_12 method=rk4:12
+label=nys_12 method=nystrom:12
+label=nys_12_lin method=nystrom:12 reader=linear
+label=step_5um method=rec_step:tolerance=0.005
+label=step_0p3um method=rec_step:tolerance=0.0003
+label=ck_1um method=rec_cash_karp:tolerance=0.001
+label=ck_10um method=rec_cash_karp:tolerance=0.01
+label=hlt1 method=allen_utt
+label=chain64 method=chain:chain64
+label=chain64_rolled method=chain:chain64:rolled=1
+label=chain128g method=chain:chain128g
+label=chain32direct method=chain:chain32direct
+label=net2_2x64 method=corrected:line_2x64
+label=net2_2x64_rolled method=corrected:line_2x64:rolled=1
+label=net2_3x64 method=corrected:line_3x64
+label=net2_2x128 method=corrected:line_2x128
+label=net3_12 method=corrected:nys12_2x64
+label=poly_nys4 method=corrected:nys4_poly7
+label=poly_line9 method=corrected:line_poly9
