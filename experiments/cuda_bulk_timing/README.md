@@ -44,5 +44,26 @@ python analysis/make_plots.py ...
 
 ## Status
 
-- 3 Dec 2026: code written and port-checked in the cloud; the path network
-  (network 4) waits for its source on stbc (`experiments/accuracy_vs_speed/cpp/path_network.h`).
+- 3 Dec 2026: code written and port-checked in the cloud.
+- 3 Dec 2026: path network (network 4, 0 sweeps) ported (`fxg/path.h`). It
+  compiles for sm_89 with 105 registers and no spills.
+- 3 Dec 2026: real-data check on stbc-i2 (host build against `fx_av`, 13,447
+  test tracks). Double: every classical method and the LHCb copies agree
+  exactly; networks and polynomials agree within 1e-8 µm (summation order).
+  Float: networks within 0.9 µm max, polynomials within 4.5 µm max.
+
+### Finding: the LHCb adaptive steppers in float
+
+`fx_av` runs the LHCb copies in double. In float, the step control picks
+other steps for a few tracks. The median error then stops at a float floor:
+
+| Method | Tolerance | Median, double (µm) | Median, float (µm) |
+|---|---|---|---|
+| LHCb Nyström | 10 µm | 4.617 | 4.616 |
+| LHCb Nyström | 1 µm | 0.784 | 0.821 |
+| LHCb Nyström | 0.3 µm | 0.187 | 0.288 |
+| LHCb Nyström | 0.1 µm | 0.052 | 0.174 |
+| Cash-Karp | 0.3 µm | 11.24 | 11.32 |
+
+The gate fails for LHCb Nyström at 0.3 µm and 0.1 µm. That is a property of
+float, not a port error.

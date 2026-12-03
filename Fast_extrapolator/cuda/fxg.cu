@@ -16,6 +16,7 @@
 // METHOD uses the names of the CPU program:
 //   rk4:N   nystrom:N   rec_step[:tolerance=T]   rec_cash_karp[:tolerance=T]
 //   allen_utt[:polarity=P]   chain:RUN[:samples=K][:rolled=1]   corrected:NAME[:rolled=1]
+//   path:KEY[:forward_only=1]   (the path network without sweeps, fxg/path.h)
 // T is in mm, as in fx. rolled=1 asks for the rolled form of a network of up to
 // 64 units (fxg/mlp.h); wider networks always take it. pre= carries the states first with N RK4 steps from
 // z0 to ZEND (not timed): the HLT1 step starts at 2665 mm.
@@ -205,8 +206,14 @@ namespace {
     FXG_SHAPE( 5, 64, 3 )
     FXG_SHAPE( 5, 128, 2 )
     FXG_SHAPE( 5, 256, 2 )
-#undef FXG_SHAPE
     throw std::runtime_error( "no correction kernel is compiled for the shape " + s.text() );
+  }
+  template <class F>
+  void with_path_shape( const Shape& s, F&& f ) {
+    constexpr bool rolled = true; // 256 units: always the rolled form
+    FXG_SHAPE( 5, 256, 2 )
+#undef FXG_SHAPE
+    throw std::runtime_error( "no path kernel is compiled for the shape " + s.text() );
   }
 
   // ---------------------------------------------------------------- method name -> runner
@@ -305,6 +312,23 @@ namespace {
         } else {
           throw std::runtime_error( "unknown correction " + correction );
         }
+      } else if ( name == "path" ) {
+        const std::string folder = w.exports + "/path_networks/" + parts.at( 1 );
+        const fx::Meta    meta   = fx::read_meta( folder + "/meta" );
+        if ( meta.text( "kind" ) != "label_free_path_network" )
+          throw std::runtime_error( folder + " is not a path network" );
+        const Layers L            = read_layers( folder, meta );
+        const bool   forward_only = option( parts, "forward_only", 0 ) != 0;
+        note                      = "network " + L.shape.text() + ( forward_only ? ", forward only" : ", 0 sweeps" );
+        with_path_shape( L.shape, [&]( auto I, auto W, auto D, auto Q ) {
+          runner = both( w.host_arena, w.device_arena, [&]( Arena& a, bool is_host ) {
+            PathNetwork<R, Field, decltype( I )::value, decltype( W )::value, decltype( D )::value, decltype( Q )::value> m;
+            m.field = pick( is_host );
+            fill_path( m, folder, meta, L, a );
+            m.forward_only = forward_only;
+            return m;
+          } );
+        } );
       } else {
         throw std::runtime_error( "no method is named " + name );
       }

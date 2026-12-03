@@ -22,6 +22,7 @@
 #include "classical.h"
 #include "field.h"
 #include "networks.h"
+#include "path.h"
 
 #if defined( __CUDACC__ )
 #  include <cuda_runtime.h>
@@ -203,6 +204,32 @@ namespace fxg {
       throw std::runtime_error( folder + ": the layout does not fit" );
     for ( int j = 0; j < c.stages; ++j ) c.nodes[j] = static_cast<R>( nodes.at( j ) ), c.weights[j] = static_cast<R>( weights.at( j ) );
     for ( int j = 0; j < c.stages * c.stages; ++j ) c.stage_matrix[j] = static_cast<R>( matrix.at( j ) );
+  }
+
+  // the path network (family 4): read_path_network of experiments/accuracy_vs_speed/cpp/path_network.h
+  template <class R, class Field, int IN, int W, int DEPTH, bool ROLLED>
+  void fill_path( PathNetwork<R, Field, IN, W, DEPTH, ROLLED>& p, const std::string& folder, const fx::Meta& meta,
+                  const Layers& L, Arena& arena ) {
+    p.net         = place_layers<R>( L, arena );
+    const auto in = fx::read_f64( folder + "/scale_of_inputs.f64" );
+    for ( int i = 0; i < 5; ++i ) p.scale_of_inputs[i] = static_cast<R>( in.at( i ) );
+    p.steps          = static_cast<int>( meta.integer( "number_of_steps" ) );
+    p.stages         = static_cast<int>( meta.integer( "number_of_stages" ) );
+    p.first_plane    = static_cast<R>( meta.number( "first_plane_mm" ) );
+    p.step_length    = static_cast<R>( meta.number( "step_length_mm" ) );
+    p.length         = static_cast<R>( meta.number( "length_mm" ) );
+    const auto b     = fx::read_f64( folder + "/weights.f64" );
+    const auto plane = fx::read_f64( folder + "/stage_planes.f64" );
+    const int  M     = p.steps * p.stages;
+    if ( p.stages > MOST_PATH_STAGES || L.shape.outputs != 4 * M || static_cast<int>( plane.size() ) != M ||
+         static_cast<int>( b.size() ) != p.stages )
+      throw std::runtime_error( folder + ": the layout does not fit" );
+    for ( int i = 0; i < p.stages; ++i ) p.weights[i] = static_cast<R>( b[i] );
+    if ( M <= MOST_PATH_PLANES ) {
+      for ( int j = 0; j < M; ++j ) p.planes[j] = static_cast<R>( plane[j] );
+    } else {
+      p.far_planes = arena.put( std::vector<R>( plane.begin(), plane.end() ) );
+    }
   }
 
   // ---------------------------------------------------------------- corrections
