@@ -1,0 +1,41 @@
+# z positions (mm) of LHCb detector planes and magnet markers, with their source.
+# Source A: /data/bfys/gscriven/TE_stack/Allen/build.ci-cpu-master/external/LHCb/Event/TrackEvent/include/Event/StateParameters.h (LHCb::Z(State::Location))
+# Source B: /data/bfys/gscriven/TE_stack/Allen/device/SciFi/hybridseeding/include/hybrid_seeding_helpers.cuh:45 (seed_xz::geomInfo::z, SciFi x-layers)
+# Source C: same file :75 comment, "hardcoded vector used before" (SciFi stereo u/v layers)
+# Source D: /data/bfys/gscriven/TE_stack/Allen/device/event_model/UT/include/UTDefinitions.cuh:87,90
+# Source E: /data/bfys/gscriven/TE_stack/Allen/device/event_model/SciFi/include/SciFiDefinitions.cuh:55 (FIXME_GEOMETRY_HARDCODING)
+# Source F: this project's crossing planes (exports meta; allen_nn/README.md)
+# Source G: field map grid, rkpinn FieldMap.description() of v8r1_up(_cubic)
+# Allen git HEAD of TE_stack/Allen: e1facc0a7c
+name,z_mm,source,note
+EndVelo,770,A,
+BegRich1,990,A,
+EndRich1,2165,A,
+zMidUT,2484.6,D,"Allen UT constant (StateParameters ZMidUT = 2485)"
+crossing_start_z0,2648.2,F,"start plane of every track set here (in the last UT layer region 2600-2700)"
+EndUT,2700,A,
+BegMagnet,3800,A,
+MidMagnet,4800,A,
+EndMagnet,6300,A,
+BegT,7500,A,
+SciFi_T1_x1,7826.106,B,"first SciFi layer; = crossing end plane z1 = 7826 (F)"
+SciFi_T1_u,7895.9189,C,
+SciFi_T1_v,7966.1035,C,
+SciFi_T1_x2,8035.9048,B,
+SciFi_T2_x1,8508.1064,B,
+SciFi_T2_u,8577.8691,C,
+SciFi_T2_v,8648.1543,C,
+SciFi_T2_x2,8717.9043,B,
+zMidT,8520,"A,E",
+SciFi_T3_x1,9193.1064,B,
+SciFi_T3_u,9262.9824,C,
+SciFi_T3_v,9333.041,C,
+SciFi_T3_x2,9402.9043,B,
+EndT,9410,A,
+BegRich2,9450,A,
+EndRich2,11900,A,
+zKink_UT,1780,D,"Allen VELO-UT kink plane"
+# NOT FOUND: the four individual UT layer z values (Allen reads them from the geometry at run time; no hard-coded copy in the repos).
+# NOT FOUND: a magnet aperture (x, y) outline. Field map grid: x,y in [-4000, 4000], z in [-500, 14000] mm, 100 mm cells (G).
+#   The training-box of the shipped Allen tool: |x0|<784.2, |y0|<684.2, |tx0|<0.982, |ty0|<0.294 at z0 (weights json "domain").
+#   The Allen corner rule: |y0 + ty0 (5000 - z0)| > 700 mm -> 48 plain Nystrom steps (weights json corner_y_mm, corner_z_mm).
