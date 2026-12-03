@@ -14,7 +14,7 @@
 // model=, group=, setting= are for the analysis and are ignored here)
 //
 // METHOD uses the names of the CPU program:
-//   rk4:N   nystrom:N   rec_step[:tolerance=T]   rec_cash_karp[:tolerance=T]
+//   rk4:N   nystrom:N   rec_step[:tolerance=T][:float=1]   rec_cash_karp[:tolerance=T][:float=1]
 //   allen_utt[:polarity=P]   chain:RUN[:samples=K][:rolled=1]   corrected:NAME[:rolled=1]
 //   path:KEY[:forward_only=1]   (the path network without sweeps, fxg/path.h)
 // T is in mm, as in fx. rolled=1 asks for the rolled form of a network of up to
@@ -31,7 +31,9 @@
 //   out/kernels.csv       registers and local memory of each kernel
 //   out/transfers.csv     the time to copy N states to the device and back
 //
-// The precision is float everywhere. Without a CUDA compiler the file builds
+// The precision is float everywhere, except the LHCb adaptive steppers
+// (rec_step, rec_cash_karp), which run in double inside as in fx and LHCb Rec;
+// float=1 runs them in float. Without a CUDA compiler the file builds
 // as plain C++ with mode=host only (g++ -x c++).
 #include <algorithm>
 #include <chrono>
@@ -142,6 +144,21 @@ namespace {
     return std::make_unique<RunnerOf<decltype( h )>>( h, d );
   }
 
+  // A method that works in double inside a float build: the LHCb adaptive
+  // steppers. fx runs them in double, and LHCb Rec (HLT2) runs them in double;
+  // in float their step control stops at a rounding floor (0.1 um tolerance:
+  // median 0.17 um, against 0.05 um in double). The states come in and go out
+  // in R; everything inside, the field read included, is double.
+  template <class M>
+  struct InDouble {
+    M m;
+    FXG_HD St operator()( const St& s ) const {
+      const State<double> e = m( State<double>{ s.x, s.y, s.tx, s.ty, s.qop } );
+      return St{ static_cast<R>( e.x ), static_cast<R>( e.y ), static_cast<R>( e.tx ), static_cast<R>( e.ty ),
+                 static_cast<R>( e.qop ) };
+    }
+  };
+
   // ---------------------------------------------------------------- the world: maps and arenas
   struct World {
     std::string                      exports;
@@ -154,6 +171,8 @@ namespace {
     std::map<std::string, MapTables> maps;
     std::map<std::string, std::pair<CubicField<R>, CubicField<R>>>   cubic;  // host, device
     std::map<std::string, std::pair<LinearField<R>, LinearField<R>>> linear; // host, device
+    std::map<std::string, std::pair<CubicField<double>, CubicField<double>>>   cubic_double;
+    std::map<std::string, std::pair<LinearField<double>, LinearField<double>>> linear_double;
 
     const MapTables& map( const std::string& name ) {
       auto f = maps.find( name );
@@ -172,6 +191,23 @@ namespace {
           linear[map_name] = { make_linear<R>( map( map_name ), host_arena ),
                                make_linear<R>( map( map_name ), device_arena ) };
         use( linear[map_name].first, linear[map_name].second );
+      } else {
+        throw std::runtime_error( "the readers are cubic and linear, not " + reader );
+      }
+    }
+    // the same in double (the LHCb adaptive steppers)
+    template <class Use>
+    void with_double_field( const std::string& map_name, const std::string& reader, Use&& use ) {
+      if ( reader == "cubic" ) {
+        if ( !cubic_double.count( map_name ) )
+          cubic_double[map_name] = { make_cubic<double>( map( map_name ), host_arena ),
+                                     make_cubic<double>( map( map_name ), device_arena ) };
+        use( cubic_double[map_name].first, cubic_double[map_name].second );
+      } else if ( reader == "linear" ) {
+        if ( !linear_double.count( map_name ) )
+          linear_double[map_name] = { make_linear<double>( map( map_name ), host_arena ),
+                                      make_linear<double>( map( map_name ), device_arena ) };
+        use( linear_double[map_name].first, linear_double[map_name].second );
       } else {
         throw std::runtime_error( "the readers are cubic and linear, not " + reader );
       }
@@ -229,6 +265,34 @@ namespace {
       note                        = "no field read; planes of the table";
       return both( w.host_arena, w.device_arena,
                    [&]( Arena& a, bool ) { return make_allen_utt( source, a, polarity ); } );
+    }
+    if ( ( name == "rec_step" || name == "rec_cash_karp" ) && option( parts, "float", 0 ) == 0 ) {
+      note = "double inside (as fx and LHCb Rec)";
+      w.with_double_field( map_name, reader, [&]( const auto& fh, const auto& fd ) {
+        using Field     = std::decay_t<decltype( fh )>;
+        const auto pick = [&]( bool is_host ) -> const Field& { return is_host ? fh : fd; };
+        if ( name == "rec_step" ) {
+          runner = both( w.host_arena, w.device_arena, [&]( Arena&, bool is_host ) {
+            InDouble<RecSTEP<double, Field>> m;
+            m.m.field      = pick( is_host );
+            m.m.z_in       = z0;
+            m.m.z_out      = z1;
+            m.m.toleranceX = option( parts, "tolerance", 0.005 );
+            return m;
+          } );
+        } else {
+          runner = both( w.host_arena, w.device_arena, [&]( Arena&, bool is_host ) {
+            InDouble<RecCashKarp<double, Field>> m;
+            m.m.field          = pick( is_host );
+            m.m.z_in           = z0;
+            m.m.z_out          = z1;
+            m.m.toleranceX     = option( parts, "tolerance", 0.001 );
+            m.m.relToleranceTx = option( parts, "relative_tolerance_tx", 5e-5 );
+            return m;
+          } );
+        }
+      } );
+      return runner;
     }
     w.with_field( map_name, reader, [&]( const auto& fh, const auto& fd ) {
       using Field     = std::decay_t<decltype( fh )>;

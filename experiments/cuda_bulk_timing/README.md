@@ -16,7 +16,7 @@ track, over batches of 1,000 to 1,000,000 tracks, on one NVIDIA L40S.
 | Code | `Fast_extrapolator/cuda/fxg.cu` and `Fast_extrapolator/cuda/fxg/` |
 | Models | every row of the CPU study except the Jacobian rows (list: `methods.list`) |
 | Field | cubic map (project standard); trilinear read for time only |
-| Precision | float everywhere |
+| Precision | float; the LHCb adaptive steppers in double inside (as LHCb Rec) |
 | Tracks | the 13,447 test tracks, 2,648.2 mm to 7,826 mm, repeated in their order to fill N |
 | Time | CUDA events around one launch; median of 20 launches after 3 warm-up launches; block sizes 64, 128, 256 |
 | Not timed | the copies to and from the GPU (reported apart in `transfers.csv`) |
@@ -65,5 +65,9 @@ other steps for a few tracks. The median error then stops at a float floor:
 | LHCb Nyström | 0.1 µm | 0.052 | 0.174 |
 | Cash-Karp | 0.3 µm | 11.24 | 11.32 |
 
-The gate fails for LHCb Nyström at 0.3 µm and 0.1 µm. That is a property of
-float, not a port error.
+Repair (3 Dec): the GPU runs the LHCb copies in double inside, as `fx` and
+LHCb Rec do; the states in and out stay float. `float=1` keeps the float
+version. On the made-up check the double-inside version agrees with `fx` to
+0.24 µm max (the float rounding of the end state). The L40S does double at
+1/64 of the float rate, so these kernels are timed as LHCb would run them,
+not as a float port would.

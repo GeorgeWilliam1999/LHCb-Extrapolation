@@ -20,6 +20,6 @@ for p in float double; do
     "$w/fx" run method="$m" precision=$p map=cubic reader="$r" states="$w/exports/states.f64" z0=2648.2 z1=7826.0 \
       out="$o/$lab.cpu.f64" exports="$w/exports"
   done < "$here/synthetic.list"
-  echo "== $p (the LHCb copies run in double in fx, so in float they differ by the precision)"
+  echo "== $p (the LHCb copies run in double inside in both programs; in float only the input and output are rounded)"
   python3 "$here/compare_end_states.py" "$o"
 done

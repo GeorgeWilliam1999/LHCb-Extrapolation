@@ -9,8 +9,10 @@ Gate (float on both sides, so the two differ by rounding only; one float step
 at |x| = 1 m is 0.06 um):
   pass when 99 % of the tracks agree within 0.5 um and the median and 95 % of
   e agree within 1 % (or within 0.1 um, two float steps at 1 m, for the
-  methods whose error is near the float rounding itself). The LHCb copies ran in double on the CPU; for
-  them only the median and 95 % are compared, within 5 %.
+  methods whose error is near the float rounding itself). The LHCb copies run
+  in double inside on both sides (only the states are float), so the same gate
+  holds; with float=1 they run in float on the GPU and only the median and
+  95 % are compared, within 5 %.
 
 Lines with timing_only=1 (the trilinear read) are timed, not scored.
 
@@ -76,7 +78,7 @@ def main():
             d = np.hypot(G[:, 0] - C[:, 0], G[:, 1] - C[:, 1]) * 1000.0
             row.update(cpu_median_um=np.median(ec), cpu_p95_um=np.percentile(ec, 95),
                        diff_p99_um=np.percentile(d, 99), diff_max_um=d.max())
-            double_cpu = m["method"].startswith(("rec_step", "rec_cash_karp"))
+            double_cpu = m["method"].startswith(("rec_step", "rec_cash_karp")) and "float=1" in m["method"]
             tol = 0.05 if double_cpu else 0.01
 
             def close(x, y):
