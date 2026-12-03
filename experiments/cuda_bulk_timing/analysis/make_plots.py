@@ -79,6 +79,7 @@ def main():
             lst[k] = np.nan
     lst["model"] = lst["model"].fillna(lst["label"])
     lst["reader"] = lst["reader"].fillna("cubic")
+    lst["setting"] = lst["setting"].astype(str).str.replace("_", " ")
     t = pd.read_csv(os.path.join(a.job, "timing.csv")).merge(
         lst[["label", "model", "group", "setting"]], on="label")
     kern = pd.read_csv(os.path.join(a.job, "kernels.csv"))

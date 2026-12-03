@@ -53,7 +53,7 @@ def main():
     out = []
     for m in read_list(a.list):
         lab = m["label"]
-        row = dict(label=lab, model=m.get("model", lab), group=m.get("group", ""), setting=m.get("setting", ""),
+        row = dict(label=lab, model=m.get("model", lab), group=m.get("group", ""), setting=m.get("setting", "").replace("_", " "),
                    method=m["method"], reader=m.get("reader", "cubic"))
         if m.get("timing_only") == "1":
             row["gate"] = "timing only"

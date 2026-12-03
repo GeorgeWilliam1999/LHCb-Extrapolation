@@ -1,0 +1,59 @@
+# The 43 models of the CPU study "accuracy against speed" (all rows but the Jacobian rows and the
+# path network with sweeps), plus the rolled network forms and the trilinear-read variants.
+# Keys: fxg reads label method reader states exports z0; the analysis reads model group setting
+# (setting as in points_i3_compact.csv, _ for a blank), timing_only, cpu_label, reader_cpu.
+label=lhcb_step_10um method=rec_step:tolerance=0.01 group=lhcb setting=10 model=lhcb_step_10um
+label=lhcb_step_5um method=rec_step:tolerance=0.005 group=lhcb setting=5 model=lhcb_step_5um
+label=lhcb_step_2um method=rec_step:tolerance=0.002 group=lhcb setting=2 model=lhcb_step_2um
+label=lhcb_step_1um method=rec_step:tolerance=0.001 group=lhcb setting=1 model=lhcb_step_1um
+label=lhcb_step_0.3um method=rec_step:tolerance=0.0003 group=lhcb setting=0.3 model=lhcb_step_0.3um
+label=lhcb_step_0.1um method=rec_step:tolerance=0.0001 group=lhcb setting=0.1 model=lhcb_step_0.1um
+label=cash_karp_10um method=rec_cash_karp:tolerance=0.01 group=ck setting=10 model=cash_karp_10um
+label=cash_karp_3um method=rec_cash_karp:tolerance=0.003 group=ck setting=3 model=cash_karp_3um
+label=cash_karp_1um method=rec_cash_karp:tolerance=0.001 group=ck setting=1 model=cash_karp_1um
+label=cash_karp_0.3um method=rec_cash_karp:tolerance=0.0003 group=ck setting=0.3 model=cash_karp_0.3um
+label=hlt1_step method=allen_utt group=hlt1 setting=table model=hlt1_step states=/data/bfys/gscriven/LHCb_Extrapolation_Project/experiments/accuracy_vs_speed/scratch/start_state_cubic_at_2665.f64 z0=2665.0 reader_cpu=allen
+label=rk4_8 method=rk4:8 group=rk4 setting=8 model=rk4_8
+label=rk4_12 method=rk4:12 group=rk4 setting=12 model=rk4_12
+label=rk4_16 method=rk4:16 group=rk4 setting=16 model=rk4_16
+label=rk4_19 method=rk4:19 group=rk4 setting=19 model=rk4_19
+label=rk4_24 method=rk4:24 group=rk4 setting=24 model=rk4_24
+label=rk4_32 method=rk4:32 group=rk4 setting=32 model=rk4_32
+label=rk4_64 method=rk4:64 group=rk4 setting=64 model=rk4_64
+label=nystrom_12 method=nystrom:12 group=nys setting=12 model=nystrom_12
+label=nystrom_19 method=nystrom:19 group=nys setting=19 model=nystrom_19
+label=nystrom_29 method=nystrom:29 group=nys setting=29 model=nystrom_29
+label=line_poly_7 method=corrected:cubic_straight_line_polynomial_7 group=poly setting=deg_7 model=line_poly_7
+label=line_poly_9 method=corrected:cubic_straight_line_polynomial_9 group=poly setting=deg_9 model=line_poly_9
+label=nystrom_4_poly_7 method=corrected:cubic_nystrom_4_polynomial_7_followup group=f3poly setting=K=4_deg_7 model=nystrom_4_poly_7 exports=/data/bfys/gscriven/LHCb_Extrapolation_Project/experiments/accuracy_vs_speed/followup_polynomial/exports
+label=nystrom_8_poly_7 method=corrected:cubic_nystrom_8_polynomial_7_followup group=f3poly setting=K=8_deg_7 model=nystrom_8_poly_7 exports=/data/bfys/gscriven/LHCb_Extrapolation_Project/experiments/accuracy_vs_speed/followup_polynomial/exports
+label=nystrom_12_poly_9 method=corrected:cubic_nystrom_12_polynomial_9_followup group=f3poly setting=K=12_deg_9 model=nystrom_12_poly_9 exports=/data/bfys/gscriven/LHCb_Extrapolation_Project/experiments/accuracy_vs_speed/followup_polynomial/exports
+label=net2_2x64 method=corrected:cubic_straight_line_2x64_r0196 group=f2 setting=2x64 model=net2_2x64
+label=net2_2x64_rolled method=corrected:cubic_straight_line_2x64_r0196:rolled=1 group=f2 setting=2x64 model=net2_2x64 cpu_label=net2_2x64
+label=net2_3x64 method=corrected:cubic_straight_line_3x64_r0198 group=f2 setting=3x64 model=net2_3x64
+label=net2_3x64_rolled method=corrected:cubic_straight_line_3x64_r0198:rolled=1 group=f2 setting=3x64 model=net2_3x64 cpu_label=net2_3x64
+label=net2_2x128 method=corrected:cubic_straight_line_2x128_r0186 group=f2 setting=2x128 model=net2_2x128
+label=net3_K4 method=corrected:cubic_nystrom_4_2x64_r0032 group=f3 setting=K=4 model=net3_K4
+label=net3_K4_rolled method=corrected:cubic_nystrom_4_2x64_r0032:rolled=1 group=f3 setting=K=4 model=net3_K4 cpu_label=net3_K4
+label=net3_K8 method=corrected:cubic_nystrom_8_2x64_r0004 group=f3 setting=K=8 model=net3_K8
+label=net3_K8_rolled method=corrected:cubic_nystrom_8_2x64_r0004:rolled=1 group=f3 setting=K=8 model=net3_K8 cpu_label=net3_K8
+label=net3_K12 method=corrected:cubic_nystrom_12_2x64_r0043 group=f3 setting=K=12 model=net3_K12
+label=net3_K12_rolled method=corrected:cubic_nystrom_12_2x64_r0043:rolled=1 group=f3 setting=K=12 model=net3_K12 cpu_label=net3_K12
+label=net1_f1_16x2_c08a9da58999 method=chain:c08a9da58999 group=f1 setting=16x2 model=net1_f1_16x2_c08a9da58999
+label=net1_f1_32x2_1978be93a5c3 method=chain:1978be93a5c3 group=f1 setting=32x2 model=net1_f1_32x2_1978be93a5c3
+label=net1_f1_64x2_713f38afa7a3 method=chain:713f38afa7a3 group=f1 setting=64x2 model=net1_f1_64x2_713f38afa7a3
+label=net1_f1_128x2_29a416b77582 method=chain:29a416b77582 group=f1 setting=128x2 model=net1_f1_128x2_29a416b77582
+label=net1_f1_256x2_df310a272e1a method=chain:df310a272e1a group=f1 setting=256x2 model=net1_f1_256x2_df310a272e1a
+label=net1_f1st_64x4_ae3ce0060e93 method=chain:ae3ce0060e93 group=f1st setting=64x4 model=net1_f1st_64x4_ae3ce0060e93
+label=net1_f1st_64x8_6b163a273f0b method=chain:6b163a273f0b group=f1st setting=64x8 model=net1_f1st_64x8_6b163a273f0b
+label=net1_f1st_64x16_cbd62418850b method=chain:cbd62418850b group=f1st setting=64x16 model=net1_f1st_64x16_cbd62418850b
+label=net1_f1g_64x2_2382b5d314a5 method=chain:2382b5d314a5 group=f1g setting=64x2 model=net1_f1g_64x2_2382b5d314a5
+label=net1_f1lb_64x2_400182ba3233 method=chain:400182ba3233 group=f1lb setting=64x2 model=net1_f1lb_64x2_400182ba3233
+label=net4_path_alone method=path:3ccd44d61cd8 group=f4 setting=alone model=net4_path_alone
+label=nystrom_12_trilinear method=nystrom:12 group=nys setting=12 model=nystrom_12 reader=linear timing_only=1
+label=rk4_19_trilinear method=rk4:19 group=rk4 setting=19 model=rk4_19 reader=linear timing_only=1
+label=lhcb_step_5um_trilinear method=rec_step:tolerance=0.005 group=lhcb setting=5 model=lhcb_step_5um reader=linear timing_only=1
+label=cash_karp_1um_trilinear method=rec_cash_karp:tolerance=0.001 group=ck setting=1 model=cash_karp_1um reader=linear timing_only=1
+label=net3_K12_trilinear method=corrected:cubic_nystrom_12_2x64_r0043 group=f3 setting=K=12 model=net3_K12 reader=linear timing_only=1
+label=net1_f1_64x2_713f38afa7a3_trilinear method=chain:713f38afa7a3 group=f1 setting=64x2 model=net1_f1_64x2_713f38afa7a3 reader=linear timing_only=1
+label=net4_path_alone_trilinear method=path:3ccd44d61cd8 group=f4 setting=alone model=net4_path_alone reader=linear timing_only=1

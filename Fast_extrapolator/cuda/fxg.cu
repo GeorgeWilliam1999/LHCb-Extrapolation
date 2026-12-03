@@ -9,6 +9,9 @@
 // blank-separated key=value pairs:
 //
 //   label=NAME method=METHOD [reader=cubic|linear] [map=NAME] [pre=rk4:N:ZEND]
+//         [states=FILE] [exports=DIR] [z0=Z] [z1=Z]
+// (a line's own start states, exports folder and planes; other keys such as
+// model=, group=, setting= are for the analysis and are ignored here)
 //
 // METHOD uses the names of the CPU program:
 //   rk4:N   nystrom:N   rec_step[:tolerance=T]   rec_cash_karp[:tolerance=T]
@@ -429,10 +432,13 @@ int main( int argc, char** argv ) {
       const std::string map    = get( line, "map", get( args, "map", "cubic" ) );
       std::string       note;
       const auto        t0 = std::chrono::steady_clock::now();
+      // a line may name its own exports folder and start states
+      world.exports = get( line, "exports", need( args, "exports" ) );
       auto runner = make_runner( world, method, map, reader, std::stod( get( line, "z0", std::to_string( z0 ) ) ),
                                  std::stod( get( line, "z1", std::to_string( z1 ) ) ), note );
       // the start states, carried first when the method starts on another plane (not timed)
-      std::vector<St> start = states;
+      std::vector<St> start = line.count( "states" ) ? read_states( line.at( "states" ), std::stol( get( args, "n", "0" ) ) )
+                                                      : states;
       if ( line.count( "pre" ) ) {
         const auto  p      = split( line.at( "pre" ), ':' );
         std::string unused;
