@@ -9,3 +9,4 @@ The change log of the write-ups names the commit for every figure.
 - high_momentum_drop_2026-11-29: endpoint error by momentum band from the existing tables (the evidence before the tests).
 - step_count_scaling_2026-12-01: error against step count and against time for the chained network (cubic map, interim).
 - accuracy_vs_speed_2026-11-26: error against time for each network family and for all families (cubic map, one session, one binary).
+- allen_magnet_crossing_2026-11-29: the Allen magnet-crossing tool (fixed Nystrom steps plus one network): accuracy, transport matrix, events, tail and edge cases (linear map, 13,447 test and 13,684 validation tracks; 15,548 events).
