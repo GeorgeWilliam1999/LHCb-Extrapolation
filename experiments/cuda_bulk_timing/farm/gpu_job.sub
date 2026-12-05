@@ -1,7 +1,7 @@
 # One L40S job: condor_submit gpu_job.sub  (edit the paths first)
 # Nikhef: the L40S cards are on wn-pijl-002..007 (Debian 13). The GPU farm
 # needs +SingularityImage and +JobCategory (HTCondor starts the EL9 container
-# and hands it the GPU). fxg needs only glibc >= 2.35 inside it. nvidia-smi is
+# and hands it the GPU). fxg is built on EL9 (glibc 2.34), as the image. nvidia-smi is
 # not on PATH in that image; gpu_job.sh tolerates that.
 universe       = vanilla
 executable     = gpu_job.sh
