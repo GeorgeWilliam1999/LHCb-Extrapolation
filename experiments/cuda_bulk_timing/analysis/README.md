@@ -22,7 +22,7 @@ part of the gate (99 % of tracks within 0.5 µm):
 | Line + polynomial, degree 9 | 2.08 | 5.16 | 4.349 | 4.345 |
 | 12 steps + polynomial, degree 9 | 0.67 | 3.22 | 2.923 | 2.921 |
 
-The polynomial sums 1,287 to 2,002 terms. The GPU code sums them in another
+The polynomial sums 462 to 1,287 terms. The GPU code sums them in another
 order than the CPU code. In double the two agree to 1e-8 µm, so the port is
 correct; in float the order changes the rounding. The medians agree within
 0.5 %. The times of these three lines are valid.
@@ -89,7 +89,9 @@ The full list (43 models) is in `summary.csv`.
 6. The cubic field read is most of the cost of the classical methods. With the
    trilinear read, 12 Nyström steps take 0.33 ns instead of 3.30 ns (10x),
    19 RK4 steps 1.28 ns instead of 10.7 ns (8x), and the LHCb stepper at 5 µm
-   27 ns instead of 77 ns (3x). The networks change little (5 %).
+   27 ns instead of 77 ns (3x). Network 3 with 12 steps takes 1.13 ns instead of
+   3.45 ns (3x). The chain and the path network change by 5 to 7 %: their
+   cost is the network.
 
 ## Caveats
 
