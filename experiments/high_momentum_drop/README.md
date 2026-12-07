@@ -1,6 +1,6 @@
 # Why does the endpoint error rise at high momentum
 
-**Last updated:** 2026-12-01 · **State:** evaluation done (T0 to T4); T5 (signed q/p in the scale, 2 farm runs) prepared in `t5_signed_scale/`, not submitted
+**Last updated:** 2026-12-07 · **State:** done. T0 to T4 found the cause; T5 (signed q/p in the scale, 2 farm runs) removes the rise in both seeds
 
 ## The question
 
@@ -27,7 +27,7 @@ Run with `PYTHONNOUSERSITE=1 PYTHONPATH=/data/bfys/gscriven/worktrees/cubic_map_
 
 ## T5
 
-`t5_signed_scale/`: the per-track Broyden network 64x2 trained again with the sign of q/p in the scale (`scale_of_outputs: per_track_with_the_sign_of_q_over_p`), seeds 1 and 2, runs `577624942899` and `bd7684d62753`. Approved by George on 2026-12-01. See its README.
+`t5_signed_scale/`: the per-track Broyden network 64x2 trained again with the sign of q/p in the scale (`scale_of_outputs: per_track_with_the_sign_of_q_over_p`), seeds 1 and 2, runs `577624942899` and `bd7684d62753`. Approved by George on 2026-12-01. Both runs plateaued at round 22. Above 35 GeV the median |dx| is 0.05 and 0.06 um against 0.43 and 0.41 um for the unsigned runs; over the whole test split it is 0.29 and 0.31 um against 0.45 and 0.53 um. Both criteria are met. Tables and caveats in its README.
 
 ## Files not committed
 
