@@ -1,6 +1,6 @@
 # Networks
 
-**Last updated:** 2026-11-12
+**Last updated:** 2026-12-07
 
 ## What this directory is
 
@@ -32,7 +32,7 @@ Every setting is an argument. None has a default. A configuration must state eac
 | `end_state` | `summed_from_the_stages`: 4q outputs, the end of the step is collected and summed. `predicted`: 4(q + 1) outputs, the last is the end state, as in the frozen code and the paper | both kept: it depends on the experiment (George, 2026-09-28) |
 | `output_form` | `direct_states`: the network emits the states (George, 2026-09-28). `straight_line_plus_scaled_correction`: the network emits the correction to the straight line, as every frozen network did; added 2026-10-22 after the audit of 2026-10-19 found direct states cost a factor 6 to 25 at the stages | both kept: the form is a setting of the run |
 | `scale_of_inputs` | five constants | how they are measured is a setting of the experiment (George, 2026-09-28) |
-| `scale_of_outputs`, read by the output form | with `direct_states`: four constants. With `straight_line_plus_scaled_correction`: `per_track` (the scale of the frozen code, from the field along the straight line through each input), `median_of_per_track_scale_over_first_round_states` (four constants measured once when the run is made), or four constants | the same |
+| `scale_of_outputs`, read by the output form | with `direct_states`: four constants. With `straight_line_plus_scaled_correction`: `per_track_with_the_sign_of_q_over_p` (the default for new per-track configurations, George 2026-12-07: the per-track scale times the sign of q/p), `per_track` (the scale of the frozen code, from the field along the straight line through each input; the scale of every per-track run made before 2026-12-01), `median_of_per_track_scale_over_first_round_states` (four constants measured once when the run is made), or four constants | the same |
 | `width`, `depth` | the body: `depth` layers of `width` units, each followed by the activation, then a linear layer | |
 | `activation` | `tanh` | the architecture is free to vary and whether to use tanh is open (George, 2026-09-29). One activation is built; another is added to `ACTIVATIONS` in `stage_network.py` when it is named |
 | `first_start_plane_mm`, `last_start_plane_mm` | the range the start plane is mapped from, onto [-1, 1] | |

@@ -43,7 +43,10 @@ Two forms are built:
                       is a step of sign at q/p = 0; with the sign in the scale
                       it is the same for both charges. Added on 2026-12-01 for
                       the high-momentum drop study (T5); runs made before keep
-                      `per_track`, and their keys are unchanged;
+                      `per_track`, and their keys are unchanged. It is the
+                      default for new per-track configurations (George,
+                      2026-12-07), named by
+                      SCALE_OF_NEW_PER_TRACK_CONFIGURATIONS below;
           median_of_per_track_scale_over_first_round_states
                       four fixed numbers: the median of the per-track scale
                       over the first round's states, measured once when the
@@ -79,6 +82,12 @@ from rkpinn.registry import register
 PER_TRACK = "per_track"
 PER_TRACK_SIGNED = "per_track_with_the_sign_of_q_over_p"
 MEDIAN_OF_PER_TRACK_SCALE = "median_of_per_track_scale_over_first_round_states"
+# The default for a new per-track configuration (George, 2026-12-07; T5 of the
+# high-momentum drop study). No setting has a default in code: a configuration
+# states its scale, and its run key is computed from what it states. So this is
+# the value a new configuration writes, not a value filled in when one is
+# missing, and every run made with `per_track` keeps its key and its scale.
+SCALE_OF_NEW_PER_TRACK_CONFIGURATIONS = PER_TRACK_SIGNED
 
 # The constants of the frozen `ChainNetwork` (chain_network.py, lines 86 to 89).
 SAMPLES_OF_THE_FIELD_INTEGRAL = 16

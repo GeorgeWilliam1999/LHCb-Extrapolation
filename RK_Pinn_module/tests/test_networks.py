@@ -40,8 +40,9 @@ from building_blocks import ACTIVATION, CELLS, DEPTH, WIDTH, crossing, equations
 from frozen_code import frozen_chain_network, frozen_module, frozen_tracks, identical
 from rkpinn.networks.collect_and_sum import collect_and_sum, rates_at_the_stages
 from rkpinn.networks.output_forms import (
-    MEDIAN_OF_PER_TRACK_SCALE, PER_TRACK, PER_TRACK_SIGNED, DirectStates,
-    StraightLinePlusScaledCorrection, per_track_scale)
+    MEDIAN_OF_PER_TRACK_SCALE, PER_TRACK, PER_TRACK_SIGNED,
+    SCALE_OF_NEW_PER_TRACK_CONFIGURATIONS, DirectStates, StraightLinePlusScaledCorrection,
+    per_track_scale)
 from rkpinn.networks.stage_network import StageNetwork, build_stage_network
 from rkpinn.networks.whole_crossing_network import build_whole_crossing_network
 from rkpinn.predicted_track.predicted_track import (
@@ -166,6 +167,17 @@ def test_the_signed_per_track_scale_is_the_per_track_scale_times_the_sign_of_q_o
     assert identical(form.answer_with_zeroed_network(states, planes).numpy(),
                      form.straight_line(states).numpy())
     assert not straight_line_form(PER_TRACK).scale_is_signed
+
+
+def test_the_default_of_a_new_per_track_configuration_is_the_signed_scale():
+    """George, 2026-12-07: a new per-track configuration writes the signed
+    scale. The default is a value to write, not one filled in: `per_track` is
+    still built, recorded and built again as the unsigned scale, so the runs
+    made with it keep their keys and their scores."""
+    assert SCALE_OF_NEW_PER_TRACK_CONFIGURATIONS == PER_TRACK_SIGNED
+    assert straight_line_form(SCALE_OF_NEW_PER_TRACK_CONFIGURATIONS).scale_is_signed
+    unsigned = straight_line_form(PER_TRACK)
+    assert not unsigned.scale_is_signed and unsigned.scale_setting() == PER_TRACK
 
 
 @pytest.mark.parametrize("seed", (0, 2))
