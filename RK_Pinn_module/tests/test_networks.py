@@ -11,6 +11,10 @@ Proves
     the chain over the crossing;
   * the global scale of that form is the median of the per-track scale over
     the first round's states, and the form refuses what it cannot be built with;
+  * the scale `per_track_with_the_sign_of_q_over_p` is the per-track scale
+    times the sign of q/p, component by component, to the last bit; it is
+    recorded under its own name and built again from it, and `per_track` is
+    untouched by it;
   * the whole-crossing network is identical to the frozen one-step network
     with no stages;
   * with the last layer zero, a network returns what its output form declares;
@@ -36,8 +40,8 @@ from building_blocks import ACTIVATION, CELLS, DEPTH, WIDTH, crossing, equations
 from frozen_code import frozen_chain_network, frozen_module, frozen_tracks, identical
 from rkpinn.networks.collect_and_sum import collect_and_sum, rates_at_the_stages
 from rkpinn.networks.output_forms import (
-    MEDIAN_OF_PER_TRACK_SCALE, PER_TRACK, DirectStates, StraightLinePlusScaledCorrection,
-    per_track_scale)
+    MEDIAN_OF_PER_TRACK_SCALE, PER_TRACK, PER_TRACK_SIGNED, DirectStates,
+    StraightLinePlusScaledCorrection, per_track_scale)
 from rkpinn.networks.stage_network import StageNetwork, build_stage_network
 from rkpinn.networks.whole_crossing_network import build_whole_crossing_network
 from rkpinn.predicted_track.predicted_track import (
@@ -132,6 +136,36 @@ def test_self_chain_with_the_straight_line_form_is_identical_to_the_frozen_carry
     start = frozen_tracks()["test_S0"][:50]
     track = ours.whole_track(start, layout)
     assert identical(track.states_on_planes(), chain.carry(theirs, start, cell.first_plane_mm, 64))
+
+
+def test_the_signed_per_track_scale_is_the_per_track_scale_times_the_sign_of_q_over_p():
+    """Added 2026-12-01 (high-momentum drop, T5). The signed scale is the
+    per-track scale times sign(q/p), +1 for q/p >= 0, to the last bit; the
+    form records it under its own name and is built again from it; the states
+    are the straight line plus the signed scale times the raw outputs; with
+    the last layer zero, the straight line."""
+    cell = crossing(64, 2)
+    states, planes = cell.states(NUMBER_OF_STATES)
+    field = equations()[1].field
+    unsigned = per_track_scale(states, planes, cell.step_length_mm, field)
+    signed = per_track_scale(states, planes, cell.step_length_mm, field, signed=True)
+    sign = np.where(states[:, 4].numpy() >= 0, 1.0, -1.0)
+    assert (sign > 0).any() and (sign < 0).any()
+    assert identical(signed.numpy(), unsigned.numpy() * sign[:, None])
+    assert identical(np.abs(signed.numpy()), unsigned.numpy())
+
+    form = straight_line_form(PER_TRACK_SIGNED)
+    form.bind(step_length_mm=cell.step_length_mm, nodes_of_outputs=[0.5, 1.0], field=field)
+    assert form.scale_is_per_track and form.scale_is_signed
+    assert form.scale_setting() == PER_TRACK_SIGNED
+    assert straight_line_form(form.scale_setting()).scale_is_signed
+    raw = torch.linspace(-1, 1, NUMBER_OF_STATES * 2 * 4, dtype=torch.float64) \
+        .reshape(NUMBER_OF_STATES, 2, 4)
+    assert identical(form(raw, states, planes).numpy(),
+                     (form.straight_line(states) + signed[:, None, :] * raw).numpy())
+    assert identical(form.answer_with_zeroed_network(states, planes).numpy(),
+                     form.straight_line(states).numpy())
+    assert not straight_line_form(PER_TRACK).scale_is_signed
 
 
 @pytest.mark.parametrize("seed", (0, 2))

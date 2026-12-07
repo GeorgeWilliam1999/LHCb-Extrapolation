@@ -20,7 +20,7 @@ With the last layer of the network zero, the form returns this line. At 64 steps
 
     output_j = straight_j(S) + scale (x) raw_j,
 
-where raw_j is the network's raw output for output j, shape (4,), and scale is a vector of four numbers, one per component, multiplied element by element. The scale is one of three things, chosen by the setting `scale_of_outputs`.
+where raw_j is the network's raw output for output j, shape (4,), and scale is a vector of four numbers, one per component, multiplied element by element. The scale is one of four things, chosen by the setting `scale_of_outputs`.
 
 **Per track** (`per_track`, the scale of the frozen code). The bending of a track over one step is set by the field integral along its straight line. With kappa = 1e-3 the units of the equation of motion, and sixteen midpoint samples s_m = (m + 1/2) dz / 16 along the step,
 
@@ -34,6 +34,8 @@ where raw_j is the network's raw output for output j, shape (4,), and scale is a
               max(base_x, 1e-12),             max(base_y, 1e-12) ).
 
 base_x is the bend in the slope tx over the step for a field of strength |B|; |dz| / 2 turns a change of slope into a change of position over the step. I_y bounds the y-rate of the equation of motion, dty/dz = kappa (q/p) N ((1 + ty^2) Bx - tx ty By - tx Bz), term by term, so it does not vanish by cancellation where the terms do; the floor of 1e-3 base_x keeps the y scale from collapsing where Bx is small. The floors of 1e-9 mm and 1e-12 keep the scale positive for a track of very high momentum. The scale depends on the input and the field only; it carries no gradient.
+
+**Per track, signed** (`per_track_with_the_sign_of_q_over_p`, added 2026-12-01 for the high-momentum drop study, T5). The per-track scale above times sign(q/p), +1 for q/p >= 0, on every component. The bending over a step is proportional to the signed q/p, so with |q/p| in the scale the raw output the network must give is a step of sign at q/p = 0 (about +-0.62 in x and +-0.79 in tx on the cubic map); with the sign in the scale it is the same for both charges. `per_track` is unchanged by it, and so are the keys of runs made with it.
 
 **Global** (`median_of_per_track_scale_over_first_round_states`). The four numbers are the median, component by component, of the per-track scale over the 32,000 states of the first round. They are measured once, when the run is made, and recorded in `constants.json`; a resumed run reads them. At 64 steps of 80.9 mm they are about 0.095 mm in x, 0.0008 mm in y, 2.4e-3 in tx and 2e-5 in ty.
 
@@ -50,6 +52,7 @@ The pooled loss divides every residual by the spread of the states, about 445 mm
 | `test_stage_network_with_the_straight_line_form_is_identical_to_the_frozen_chain_network` | with `per_track` and a predicted end state, outputs and gradient identical to the frozen `ChainNetwork` to the last bit, at 2/2, 64/2 and 256/16, two seeds; the per-track scale identical to the frozen `residual_scale` and within 1e-14 of the frozen numpy twin |
 | `test_self_chain_with_the_straight_line_form_is_identical_to_the_frozen_carry` | the chain over 64 steps identical to the frozen `carry`, on every plane |
 | `test_the_global_scale_is_the_median_of_the_per_track_scale` | the global scale is the median of the per-track scale; with fixed numbers the output is the straight line plus the numbers times the raw outputs; the straight line is the frozen `straight_numpy` |
+| `test_the_signed_per_track_scale_is_the_per_track_scale_times_the_sign_of_q_over_p` | the signed scale is the per-track scale times sign(q/p) to the last bit; recorded and built again under its own name; states and the zeroed answer as declared |
 | `test_zeroed_last_layer_gives_the_declared_answer` | with the last layer zero, the straight line |
 | `test_the_straight_line_form_refuses_what_it_cannot_be_built_with` | a scale that is not `per_track` or four positive numbers is refused; a network with no field map is refused |
 | `test_a_network_is_built_again_from_its_settings_and_weights` | a network with this form, either scale, is built again from its settings and its snapshot |
