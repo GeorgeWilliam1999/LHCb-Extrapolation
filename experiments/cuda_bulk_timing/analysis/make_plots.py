@@ -30,6 +30,7 @@ FAMILY = {
     "f1": ("Network 1: chained correction", "#00939E", "o"),
     "f1g": ("Network 1: chained correction", "#00939E", "o"),
     "f1st": ("Network 1: chained correction", "#00939E", "o"),
+    "f1lb": ("Network 1: chained correction", "#00939E", "o"),
     "f2": ("Network 2: line + one call", "#257548", "s"),
     "f3": ("Network 3: K Nystrom steps + one call", "#1A5293", "D"),
     "f4": ("Network 4: path network", "#B5651D", "^"),
