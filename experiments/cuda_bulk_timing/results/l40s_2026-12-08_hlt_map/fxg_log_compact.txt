@@ -1,0 +1,10 @@
+field map: hlt_trilinear_v8r1_up (v8r1_up grid, trilinear read, as LHCb HLT1 Allen and HLT2 Rec)
+HTCondor job 207173, slot1_3@wn-pijl-006, 8 Dec 2026 10:13:25 to 10:44:26 CET, ExitCode 0
+13447 start states, gpu
+device NVIDIA L40S, 142 multiprocessors, compute 8.9
+65 method lines, no error lines; out/ holds 65 *.gpu.f64, timing.csv (780 rows), kernels.csv, transfers.csv
+md5 out/timing.csv b88861ccf11b4cee0f40f730755f789e
+md5 out/kernels.csv d8e274dfb644a171ad27edf9b3ff4992
+md5 scores.csv 62acfdebbc546c296be4f0344f914b2c
+md5 analysis/summary.csv bd25cf8e96bc45470459ae333549c722
+full timing.csv and the stbc plots: /data/bfys/gscriven/cuda_bulk_timing_work/gpu_run_hlt_map/

@@ -1,0 +1,44 @@
+field_maps,group,setting,gpu_median_um_cubic,gpu_median_um_hlt,gpu_p95_um_cubic,gpu_p95_um_hlt,ns_per_track_cubic,ns_per_track_hlt,error_ratio_hlt_over_cubic,time_ratio_cubic_over_hlt
+cubic_v8r1_up | hlt_trilinear_v8r1_up,ck,10,26.57,10.636,108.5,144.83,52.992,14.969,0.4003,3.5401
+cubic_v8r1_up | hlt_trilinear_v8r1_up,ck,3,14.115,23.667,93.486,147.89,64.676,18.719,1.6767,3.4551
+cubic_v8r1_up | hlt_trilinear_v8r1_up,ck,1,11.146,22.162,98.498,112.25,75.413,22.68,1.9883,3.3251
+cubic_v8r1_up | hlt_trilinear_v8r1_up,ck,0.3,11.26,14.368,69.522,79.248,89.18,27.605,1.276,3.2306
+cubic_v8r1_up | hlt_trilinear_v8r1_up,f1,16x2,4.2937,4.9079,61.964,68.844,301.97,289.57,1.143,1.0428
+cubic_v8r1_up | hlt_trilinear_v8r1_up,f1,32x2,1.9453,2.1755,19.951,18.947,606.9,577.01,1.1183,1.0518
+cubic_v8r1_up | hlt_trilinear_v8r1_up,f1,64x2,0.72938,0.72633,8.7894,8.6416,1242.1,1196.6,0.99582,1.038
+cubic_v8r1_up | hlt_trilinear_v8r1_up,f1,128x2,0.31496,0.65059,3.7841,4.0752,2483.2,2443.2,2.0656,1.0164
+cubic_v8r1_up | hlt_trilinear_v8r1_up,f1,256x2,0.25048,0.29791,1.8879,1.8781,4975.2,4868.7,1.1894,1.0219
+cubic_v8r1_up | hlt_trilinear_v8r1_up,f1g,64x2,3.5413,3.5842,36.075,35.335,1184.5,1197.3,1.0121,0.98931
+cubic_v8r1_up | hlt_trilinear_v8r1_up,f1lb,64x2,2.4094,2.4541,17.603,17.715,1251.5,1230,1.0186,1.0175
+cubic_v8r1_up | hlt_trilinear_v8r1_up,f1st,64x4,0.91438,1.1779,9.7929,9.6159,1308.3,1269.8,1.2882,1.0303
+cubic_v8r1_up | hlt_trilinear_v8r1_up,f1st,64x8,1.0189,1.0288,9.9057,9.5139,1468.5,1416.2,1.0097,1.0369
+cubic_v8r1_up | hlt_trilinear_v8r1_up,f1st,64x16,0.93244,0.9383,9.3219,8.8802,1777.7,1711.3,1.0063,1.0388
+cubic_v8r1_up | hlt_trilinear_v8r1_up,f2,2x64,4.4214,26.508,271.23,244.88,0.90214,0.91947,5.9954,0.98115
+cubic_v8r1_up | hlt_trilinear_v8r1_up,f2,3x64,3.9123,25.397,191.98,194.35,1.644,1.6348,6.4916,1.0056
+cubic_v8r1_up | hlt_trilinear_v8r1_up,f2,2x128,3.2305,24.341,155.81,173.12,13.916,16.009,7.5347,0.86926
+cubic_v8r1_up | hlt_trilinear_v8r1_up,f3,K=4,4.9637,10.01,110.85,236.74,1.6384,0.95949,2.0166,1.7076
+cubic_v8r1_up | hlt_trilinear_v8r1_up,f3,K=8,2.5984,6.914,57.654,151.93,2.5605,1.0496,2.6609,2.4395
+cubic_v8r1_up | hlt_trilinear_v8r1_up,f3,K=12,1.7279,5.2034,27.603,94.508,3.4504,1.1243,3.0114,3.0689
+cubic_v8r1_up | hlt_trilinear_v8r1_up,f3poly,K=4 deg 7,6.4862,11.188,310.02,272.15,1.5006,0.65534,1.7249,2.2898
+cubic_v8r1_up | hlt_trilinear_v8r1_up,f3poly,K=8 deg 7,3.6735,6.8071,225.65,168.13,2.453,0.7721,1.853,3.177
+cubic_v8r1_up | hlt_trilinear_v8r1_up,f3poly,K=12 deg 9,2.9231,5.1719,81.058,102.3,4.4119,1.7285,1.7693,2.5524
+cubic_v8r1_up | hlt_trilinear_v8r1_up,f4,alone,523.46,523.94,3098.5,3055,784.12,696.23,1.0009,1.1262
+cubic_v8r1_up | hlt_trilinear_v8r1_up,hlt1,table,63.717,55.649,2607.6,2334,0.81189,0.89499,0.87338,0.90715
+cubic_v8r1_up | hlt_trilinear_v8r1_up,lhcb,10,4.6203,13.224,24.957,64.985,64.583,22.96,2.8622,2.8128
+cubic_v8r1_up | hlt_trilinear_v8r1_up,lhcb,5,3.2085,10.11,15.532,38.799,76.52,27.344,3.151,2.7984
+cubic_v8r1_up | hlt_trilinear_v8r1_up,lhcb,2,1.554,6.1304,6.7797,33.584,95.504,34.27,3.9449,2.7868
+cubic_v8r1_up | hlt_trilinear_v8r1_up,lhcb,1,0.78313,4.6385,2.9745,38.403,112.86,40.291,5.923,2.8011
+cubic_v8r1_up | hlt_trilinear_v8r1_up,lhcb,0.3,0.18693,5.1672,0.70099,20.74,153.68,57.974,27.642,2.6508
+cubic_v8r1_up | hlt_trilinear_v8r1_up,lhcb,0.1,0.051402,2.5836,0.19542,10.455,200.53,84.29,50.263,2.379
+cubic_v8r1_up | hlt_trilinear_v8r1_up,nys,12,8.5047,15.12,72.579,94.643,3.3028,0.31942,1.7778,10.34
+cubic_v8r1_up | hlt_trilinear_v8r1_up,nys,19,1.6873,0.82492,27.869,14.144,5.3001,0.54165,0.4889,9.7851
+cubic_v8r1_up | hlt_trilinear_v8r1_up,nys,29,0.59209,1.0652,7.0103,8.0191,8.0374,0.85186,1.7991,9.4351
+cubic_v8r1_up | hlt_trilinear_v8r1_up,poly,deg 7,6.724,28.134,621.93,512.26,0.5893,0.56013,4.1841,1.0521
+cubic_v8r1_up | hlt_trilinear_v8r1_up,poly,deg 9,4.349,26.658,386.16,304.3,1.493,1.4244,6.1297,1.0482
+cubic_v8r1_up | hlt_trilinear_v8r1_up,rk4,8,13.224,19.56,211.25,145.61,4.228,0.43157,1.4791,9.7968
+cubic_v8r1_up | hlt_trilinear_v8r1_up,rk4,12,8.5635,15.166,73.309,95.742,6.6089,0.80998,1.771,8.1593
+cubic_v8r1_up | hlt_trilinear_v8r1_up,rk4,16,1.9386,3.9879,66.527,39.775,8.983,1.0649,2.0571,8.4355
+cubic_v8r1_up | hlt_trilinear_v8r1_up,rk4,19,1.7516,0.84343,27.831,14.438,10.739,1.2113,0.48152,8.8657
+cubic_v8r1_up | hlt_trilinear_v8r1_up,rk4,24,4.5718,2.3978,30.96,80.115,13.768,1.5636,0.52448,8.8053
+cubic_v8r1_up | hlt_trilinear_v8r1_up,rk4,32,0.31487,0.30275,4.7994,5.5289,18.322,2.1283,0.96151,8.6087
+cubic_v8r1_up | hlt_trilinear_v8r1_up,rk4,64,0.076732,1.0586,0.38692,4.0802,36.758,2.5692,13.796,14.307

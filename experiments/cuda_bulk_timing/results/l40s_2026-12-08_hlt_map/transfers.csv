@@ -1,0 +1,5 @@
+field_map,batch,to_device_ms,to_host_ms
+hlt_trilinear_v8r1_up,1000,0.00736,0.010624
+hlt_trilinear_v8r1_up,10000,0.021088,0.029632
+hlt_trilinear_v8r1_up,100000,0.125344,0.142208
+hlt_trilinear_v8r1_up,1000000,0.93248,0.958112

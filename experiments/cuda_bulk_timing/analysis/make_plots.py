@@ -12,7 +12,9 @@ network) and the fastest block size, at the largest batch.
   4_cubic_against_trilinear.png       the share of the field read
   summary.csv                         one row per model
 
-    python make_plots.py --list LIST --job DIR --scores CSV --cpu-points CSV --field-map NAME --out DIR
+    python make_plots.py --list LIST --job DIR --scores CSV --cpu-points CSV --field-map NAME --out DIR [--main-reader linear]
+
+On the HLT map every line reads the field trilinearly: pass --main-reader linear.
 """
 import argparse
 import os
@@ -31,6 +33,7 @@ FAMILY = {
     "f1g": ("Network 1: chained correction", "#00939E", "o"),
     "f1st": ("Network 1: chained correction", "#00939E", "o"),
     "f1lb": ("Network 1: chained correction", "#00939E", "o"),
+    "f1sweep": ("Network 1: chained correction", "#00939E", "o"),
     "f2": ("Network 2: line + one call", "#257548", "s"),
     "f3": ("Network 3: K Nystrom steps + one call", "#1A5293", "D"),
     "f4": ("Network 4: path network", "#B5651D", "^"),
@@ -72,16 +75,22 @@ def main():
     ap.add_argument("--cpu-points", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--field-map", required=True, help="the map of this run; shown in every title and written in summary.csv")
+    ap.add_argument("--main-reader", default="cubic", help="the reader of the scored lines: cubic (cubic-map run) or linear (HLT-map run)")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
 
     lst = read_list(a.list)
-    for k in ("model", "group", "setting", "reader", "timing_only"):
+    for k in ("model", "group", "setting", "reader", "timing_only", "trained_on"):
         if k not in lst:
             lst[k] = np.nan
     lst["model"] = lst["model"].fillna(lst["label"])
     lst["reader"] = lst["reader"].fillna("cubic")
     lst["setting"] = lst["setting"].astype(str).str.replace("_", " ")
+    # a network trained on another map than the cubic one gets its own label
+    lin = lst["trained_on"].astype(str) == "linear"
+    lst.loc[lin, "setting"] = lst.loc[lin, "setting"] + " (lin-trained)"
+    main = a.main_reader
+    other = "linear" if main == "cubic" else "cubic"
     t = pd.read_csv(os.path.join(a.job, "timing.csv")).merge(
         lst[["label", "model", "group", "setting"]], on="label")
     kern = pd.read_csv(os.path.join(a.job, "kernels.csv"))
@@ -92,10 +101,10 @@ def main():
     # fastest form and block per model and reader, at the largest batch
     at_big = t[t["batch"] == big].sort_values("ns_per_track")
     best = at_big.groupby(["model", "reader"], as_index=False).first()
-    cubic = best[best["reader"] == "cubic"].copy()
-    linear = best[best["reader"] == "linear"][["model", "ns_per_track"]].rename(
-        columns={"ns_per_track": "ns_trilinear"})
-    s = sc[sc["reader"] == "cubic"].drop_duplicates("model")[
+    cubic = best[best["reader"] == main].copy()
+    linear = best[best["reader"] == other][["model", "ns_per_track"]].rename(
+        columns={"ns_per_track": "ns_trilinear" if other == "linear" else "ns_cubic"})
+    s = sc[sc["reader"] == main].drop_duplicates("model")[
         ["model", "gate", "gpu_median_um", "gpu_p95_um", "cpu_median_um", "cpu_p95_um"]]
     summ = cubic.merge(s, on="model", how="left").merge(linear, on="model", how="left")
     summ = summ.merge(cpu[["group", "setting", "time_us", "median_um"]].rename(
@@ -135,7 +144,7 @@ def main():
 
     # 2: time per track against batch size (best block per batch, cubic)
     tc = t.merge(lst[["label", "reader"]].rename(columns={"reader": "r"}), on="label")
-    tc = tc[tc["r"] == "cubic"]
+    tc = tc[tc["r"] == main]
     per = tc.sort_values("ns_per_track").groupby(["model", "batch"], as_index=False).first()
     fig, ax = plt.subplots(figsize=(11.5, 6.2))
     for model, g in per.groupby("model"):
@@ -183,7 +192,7 @@ def main():
     plt.close(fig)
 
     # 4: cubic against trilinear read
-    both = summ.dropna(subset=["ns_trilinear"]).sort_values("ns_per_track")
+    both = summ.dropna(subset=["ns_trilinear"]).sort_values("ns_per_track") if "ns_trilinear" in summ else summ.iloc[:0]
     if len(both):
         fig, ax = plt.subplots(figsize=(9, 0.35 * len(both) + 1.6))
         y = np.arange(len(both))
