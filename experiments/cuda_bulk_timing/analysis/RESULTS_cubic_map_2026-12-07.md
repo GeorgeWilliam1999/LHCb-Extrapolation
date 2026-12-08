@@ -1,4 +1,4 @@
-# GPU bulk timing: results (NVIDIA L40S, 7 Dec 2026)
+# GPU bulk timing: results on the CUBIC map (NVIDIA L40S, 7 Dec 2026)
 
 One L40S (142 SMs, compute 8.9). One GPU thread per track. Float states; the
 LHCb copies compute in double inside. Cubic field map. The time is the median
@@ -6,7 +6,7 @@ of 20 launches after 3 warm-up launches, for the fastest block size (64, 128
 or 256) and the fastest network form. The copies to and from the GPU are not
 included: 1.4 ns per track each way at N = 1e6.
 
-Figures: `results/l40s_2026-12-07/1_accuracy_against_gpu_time.png`,
+Figures: `results/l40s_2026-12-07_cubic_map/1_accuracy_against_gpu_time.png`,
 `2_time_against_batch_size.png`, `3_gpu_against_cpu.png`,
 `4_cubic_against_trilinear.png`. Tables: `summary.csv`, `scores.csv`,
 `timing.csv`, `kernels.csv`, `transfers.csv`.

@@ -16,7 +16,7 @@ at |x| = 1 m is 0.06 um):
 
 Lines with timing_only=1 (the trilinear read) are timed, not scored.
 
-    python score_and_gate.py --list LIST --runs DIR --cpu DIR --reference FILE --out CSV
+    python score_and_gate.py --list LIST --runs DIR --cpu DIR --reference FILE --field-map NAME --out CSV
 """
 import argparse
 import csv
@@ -50,12 +50,13 @@ def main():
     ap.add_argument("--cpu", required=True, help="folder with <label>.cpu.f64 (the original CPU program)")
     ap.add_argument("--reference", required=True, help="RK6 end states of the test tracks, rows of 5 float64")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--field-map", required=True, help="the map this run used, e.g. cubic_v8r1_up or hlt_trilinear_v8r1_up; written on every row")
     a = ap.parse_args()
     ref = states(a.reference)
     out = []
     for m in read_list(a.list):
         lab = m["label"]
-        row = dict(label=lab, model=m.get("model", lab), group=m.get("group", ""), setting=m.get("setting", "").replace("_", " "),
+        row = dict(field_map=a.field_map, label=lab, model=m.get("model", lab), group=m.get("group", ""), setting=m.get("setting", "").replace("_", " "),
                    method=m["method"], reader=m.get("reader", "cubic"))
         if m.get("timing_only") == "1":
             row["gate"] = "timing only"
@@ -92,7 +93,7 @@ def main():
         else:
             row["gate"] = "no CPU result"
         out.append(row)
-    keys = ["label", "model", "group", "setting", "method", "reader", "gate", "gpu_median_um", "gpu_p95_um",
+    keys = ["field_map", "label", "model", "group", "setting", "method", "reader", "gate", "gpu_median_um", "gpu_p95_um",
             "cpu_median_um", "cpu_p95_um", "diff_p99_um", "diff_max_um", "gpu_nonfinite"]
     with open(a.out, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=keys)

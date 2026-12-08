@@ -12,7 +12,7 @@ network) and the fastest block size, at the largest batch.
   4_cubic_against_trilinear.png       the share of the field read
   summary.csv                         one row per model
 
-    python make_plots.py --list LIST --job DIR --scores CSV --cpu-points CSV --out DIR
+    python make_plots.py --list LIST --job DIR --scores CSV --cpu-points CSV --field-map NAME --out DIR
 """
 import argparse
 import os
@@ -71,6 +71,7 @@ def main():
     ap.add_argument("--scores", required=True)
     ap.add_argument("--cpu-points", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--field-map", required=True, help="the map of this run; shown in every title and written in summary.csv")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
 
@@ -106,6 +107,7 @@ def main():
             "best_block", "fastest_form", "registers", "local_bytes", "ns_trilinear", "cpu_us_one_track",
             "cpu_median_um", "cpu_table_median_um"]
     summ = summ[[c for c in cols if c in summ]].sort_values(["group", "ns_per_track"])
+    summ.insert(0, "field_map", a.field_map)
     summ.to_csv(os.path.join(a.out, "summary.csv"), index=False, float_format="%.5g")
 
     # 1: accuracy against GPU time per track
@@ -124,7 +126,7 @@ def main():
     ax.set_yscale("log")
     ax.set_xlabel(f"GPU time per track at N = {big:,} tracks (ns), NVIDIA L40S, float")
     ax.set_ylabel("Median endpoint error e (µm), against RK6")
-    ax.set_title("Accuracy against GPU time per track, every model")
+    ax.set_title("Accuracy against GPU time per track, every model" + f"\nfield map: {a.field_map}")
     ax.grid(True, which="major", color="#E3E3E3", linewidth=0.8)
     ax.legend(fontsize=8, frameon=False, loc="upper left", bbox_to_anchor=(1.01, 1))
     fig.tight_layout()
@@ -146,7 +148,7 @@ def main():
     ax.set_yscale("log")
     ax.set_xlabel("Batch size N (tracks per launch)")
     ax.set_ylabel("GPU time per track (ns)")
-    ax.set_title("Time per track against batch size: where the GPU is full")
+    ax.set_title("Time per track against batch size: where the GPU is full" + f"\nfield map: {a.field_map}")
     ax.grid(True, which="major", color="#E3E3E3", linewidth=0.8)
     handles = [plt.Line2D([], [], color=c, marker=m, label=n) for n, c, m in
                {style(g): None for g in per["group"].unique()}]
@@ -173,7 +175,7 @@ def main():
     ax.set_yscale("log")
     ax.set_xlabel("CPU time, one track per call, one core, stbc-i3 (ns)")
     ax.set_ylabel(f"GPU time per track at N = {big:,} (ns)")
-    ax.set_title("GPU cost against CPU cost per track (a ratio of costs, not a like-for-like speed-up)")
+    ax.set_title("GPU cost against CPU cost per track (a ratio of costs, not a like-for-like speed-up)" + f"\nfield map: {a.field_map}")
     ax.grid(True, which="major", color="#E3E3E3", linewidth=0.8)
     ax.legend(fontsize=8, frameon=False, loc="upper left", bbox_to_anchor=(1.01, 1))
     fig.tight_layout()
@@ -191,7 +193,7 @@ def main():
                       fontsize=8)
         ax.set_xscale("log")
         ax.set_xlabel(f"GPU time per track at N = {big:,} (ns)")
-        ax.set_title("Cost of the field read: cubic against trilinear")
+        ax.set_title("Cost of the field read: cubic against trilinear" + f"\nrun: {a.field_map}")
         ax.legend(fontsize=8, frameon=False)
         ax.grid(True, axis="x", color="#E3E3E3", linewidth=0.8)
         fig.tight_layout()
